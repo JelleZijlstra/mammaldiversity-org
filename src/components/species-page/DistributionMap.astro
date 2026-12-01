@@ -1,5 +1,6 @@
 ---
 import { splitCountryDistribution } from "../../libs/species_map";
+import Link from "../Link.astro";
 import SpeciesDistributionMap from "../maps/SpeciesDistributionMap";
 import cntl from "cntl";
 
@@ -77,6 +78,20 @@ const emptyTextClasses = cntl`
         knownDistribution={countryList.known}
         predictedDistribution={countryList.predicted}
       />
+    )
+  }
+  {
+    !emptyDistribution && (
+      <p class="text-xs text-spectra-700 dark:text-spectra-300 mt-2">
+        Map source:{" "}
+        <Link
+          url="https://www.naturalearthdata.com/"
+          label="Natural Earth"
+          openInNewTab={true}
+        />
+        , modified to match MDD country distribution and biogeographic
+        boundaries.
+      </p>
     )
   }
 </div>

@@ -7,6 +7,7 @@
     "dev": "astro dev",
     "start": "astro dev",
     "normalize-region-data": "bun scripts/normalize-region-data.ts",
+    "build-mdd-map": "bun scripts/build-mdd-map.ts",
     "build": "astro check && astro build && npm run postbuild",
     "postbuild": "pagefind --site dist",
     "preview": "astro preview",
@@ -42,6 +43,7 @@
     "@types/leaflet": "^1.9.15",
     "@types/topojson-client": "^3.1.5",
     "baseline-browser-mapping": "^2.10.8",
-    "daisyui": "^4.12.22"
+    "daisyui": "^4.12.22",
+    "mapshaper": "0.6.102"
   }
 }
