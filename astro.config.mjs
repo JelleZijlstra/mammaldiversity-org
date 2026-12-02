@@ -17,7 +17,4 @@ export default defineConfig({
       },
     }),
   ],
-  redirects: {
-    "/about.html": "/about",
-  },
 });

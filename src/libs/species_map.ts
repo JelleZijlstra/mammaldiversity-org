@@ -1,4 +1,4 @@
-import mddRegionNames from "../../public/map/mdd-regions.names.json" with {
+import mddRegionNames from "../data/mdd-regions.names.json" with {
   type: "json",
 };
 

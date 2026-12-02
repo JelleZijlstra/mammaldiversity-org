@@ -144,7 +144,7 @@ test("small islands have point markers", () => {
 test("every MDD region name resolves to a drawable map region", () => {
   const codes = new Set(centroidCodes(loadRegions()));
   const names = JSON.parse(
-    readFileSync(join(process.cwd(), "public/map/mdd-regions.names.json"), "utf8"),
+    readFileSync(join(process.cwd(), "src/data/mdd-regions.names.json"), "utf8"),
   ) as Record<string, string>;
   const stats = JSON.parse(
     readFileSync(join(process.cwd(), "db/data/country_stats.json"), "utf8"),

@@ -7,7 +7,7 @@
  * Outputs:
  *   public/map/mdd-regions.topo.json   TopoJSON, object "regions"; every feature has
  *                                      mdd_code, name, label_x, label_y (points also marker: true)
- *   public/map/mdd-regions.names.json  MDD region name -> MDD code
+ *   src/data/mdd-regions.names.json    MDD region name -> MDD code (imported at build time)
  *
  * The build fails if any countryDistribution name in db/data/mdd.json has no
  * code or no drawable feature.
@@ -45,7 +45,8 @@ const ROOT = process.cwd();
 const DATA_DIR = join(ROOT, "db", "data");
 const OUT_DIR = join(ROOT, "public", "map");
 const TOPO_OUT = join(OUT_DIR, "mdd-regions.topo.json");
-const NAMES_OUT = join(OUT_DIR, "mdd-regions.names.json");
+const NAMES_DIR = join(ROOT, "src", "data");
+const NAMES_OUT = join(NAMES_DIR, "mdd-regions.names.json");
 const SIMPLIFY = "30%";
 
 // Same overrides as scripts/normalize-region-data.ts.
@@ -232,6 +233,7 @@ async function main() {
   validateMddCoverage(names);
 
   mkdirSync(OUT_DIR, { recursive: true });
+  mkdirSync(NAMES_DIR, { recursive: true });
   const topoText = JSON.stringify(topo);
   writeFileSync(TOPO_OUT, `${topoText}\n`);
   writeFileSync(NAMES_OUT, `${JSON.stringify(names, null, 2)}\n`);
