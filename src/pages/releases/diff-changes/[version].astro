@@ -42,7 +42,7 @@ const columns: DiffTableColumn[] = [
 const rows = release.taxonomyChanges as unknown as DiffTableRow[];
 ---
 
-<Page title={`MDD v${version} Taxonomy Changes`} isIndexed={false}>
+<Page title={`MDD v${version} Taxonomy Changes`} description={`Taxonomic changes introduced in version ${version} of the ASM Mammal Diversity Database.`} isIndexed={false}>
   <MainPage isIndexed={false}>
     <PageHeader>
       <Title slot="title" bottomPadding={8}>MDD v{version} Taxonomy Changes</Title>

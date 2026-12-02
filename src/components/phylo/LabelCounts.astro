@@ -1,22 +1,14 @@
 ---
-import cntl from "cntl";
-
 interface Props {
   childCount?: number; // optional, number of children if this is a parent
 }
 
 const { childCount } = Astro.props as Props;
-
-const textClasses = cntl`
-  text-sm
-  text-spicy-mix-800
-  dark:text-spicy-mix-200
-`;
 ---
 
 {
   childCount !== undefined && childCount > 0 && (
-    <p class={textClasses} aria-hidden="true">
+    <p class="tt-count" aria-hidden="true">
       <span class="mr-2">&middot;</span> {childCount}
     </p>
   )

@@ -28,7 +28,7 @@ const rows = getAllTaxonomyChanges().map((change) => ({
 })) as unknown as DiffTableRow[];
 ---
 
-<Page title="MDD Taxonomy Changes since v2" isIndexed={false}>
+<Page title="MDD Taxonomy Changes since v2" description="Taxonomic changes across ASM Mammal Diversity Database releases since version 2." isIndexed={false}>
   <MainPage isIndexed={false}>
     <PageHeader>
       <Title slot="title" bottomPadding={8}

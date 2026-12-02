@@ -57,7 +57,7 @@ const milPortraits = milImages.filter((img) => img.orientation === "portrait");
 const root = tree.root;
 ---
 
-<Page title={`${taxonOrder} Order`} isIndexed={false}>
+<Page title={`${taxonOrder} Order`} description={`Families, genera, and species of the mammalian order ${taxonOrder} in the ASM Mammal Diversity Database.`} isIndexed={false}>
   <MainPage isIndexed={false}>
     <div class="mt-8 md:mt-16">
       <p class={headerClasses}>Order</p>

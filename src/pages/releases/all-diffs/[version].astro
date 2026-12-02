@@ -52,7 +52,7 @@ const fieldCategoryCounts = Object.entries(
 ).sort(([left], [right]) => left.localeCompare(right));
 ---
 
-<Page title={`MDD v${version} All Changes`} isIndexed={false}>
+<Page title={`MDD v${version} All Changes`} description={`Every data change introduced in version ${version} of the ASM Mammal Diversity Database.`} isIndexed={false}>
   <MainPage isIndexed={false}>
     <PageHeader>
       <Title slot="title" bottomPadding={8}>MDD v{version} All Changes</Title>

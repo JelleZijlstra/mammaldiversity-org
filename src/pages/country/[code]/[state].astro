@@ -40,7 +40,10 @@ const speciesIds = speciesList.map(([id, _]) => id);
 const taxonData = getTaxonDataByMddIds(speciesIds);
 ---
 
-<Page title={`${stateName}, ${code} Mammal Diversity Statistics`}>
+<Page
+  title={`${stateName}, ${code} Mammal Diversity Statistics`}
+  description={`${stateName} has ${stateData.totalLivingSpecies} living mammal species in ${stateData.totalGenus} genera, ${stateData.totalFamily} families, and ${stateData.totalOrder} orders, according to the ASM Mammal Diversity Database.`}
+>
   <MainPage>
     <PageHeader>
       <Title slot="title">{stateName}, {code}</Title>

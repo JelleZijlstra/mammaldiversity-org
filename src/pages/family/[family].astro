@@ -54,7 +54,7 @@ const milLandscapes = milImages.filter(
 const milPortraits = milImages.filter((img) => img.orientation === "portrait");
 ---
 
-<Page title={`${taxonFamily} Family`} isIndexed={false}>
+<Page title={`${taxonFamily} Family`} description={`Genera and species of the mammalian family ${taxonFamily} in the ASM Mammal Diversity Database.`} isIndexed={false}>
   <MainPage isIndexed={false}>
     <div class="mt-8 md:mt-16">
       <p class={headerClasses}>Family</p>

@@ -44,7 +44,10 @@ const msg =
     : baseMsg;
 ---
 
-<Page title=`${countryData.name} Mammal Diversity Statistics`>
+<Page
+  title={`${countryData.name} Mammal Diversity Statistics`}
+  description={`${countryData.name} has ${countryData.totalLivingSpecies} living mammal species in ${countryData.totalGenera} genera, ${countryData.totalFamilies} families, and ${countryData.totalOrders} orders, according to the ASM Mammal Diversity Database.`}
+>
   <MainPage>
     <PageHeader>
       <Title slot="title">{countryData.name}</Title>
