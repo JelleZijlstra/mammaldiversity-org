@@ -60,7 +60,7 @@ const taxonomyClasses = cntl`
       }
       <tr>
         <td class="pr-2">Order</td>
-        <td class="pl-2">
+        <td class="pl-2" data-pagefind-filter={`order:${taxon?.taxonOrder}`}>
           : <Link
             url={`/order/${taxon?.taxonOrder.toLowerCase()}`}
             label={taxon?.taxonOrder}
@@ -102,7 +102,7 @@ const taxonomyClasses = cntl`
       }
       <tr>
         <td class="pr-2">Family</td>
-        <td class="pl-2" data-pagefind-filter="family"
+        <td class="pl-2" data-pagefind-filter={`family:${taxon?.family}`}
           >: <Link
             url={`/family/${taxon?.family.toLowerCase()}`}
             label={taxon?.family}
@@ -129,7 +129,7 @@ const taxonomyClasses = cntl`
       <tr>
         <td class="pr-2">Genus</td>
         <td class="pl-2"
-          >: <span class="italic" data-pagefind-filter="genus"
+          >: <span class="italic" data-pagefind-filter={`genus:${taxon?.genus}`}
             >{taxon?.genus}</span
           ></td
         >

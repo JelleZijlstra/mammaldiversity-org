@@ -131,6 +131,22 @@ const pageFindCssPath = join(import.meta.env.BASE_URL, "pagefind/pagefind-ui.css
     padding-right: 1rem; /* similar to tailwind p-4 on the right */
   }
 
+  /* Show filters in taxonomic order (Order, Family, Genus) instead of the
+     alphabetical order Pagefind returns them in. */
+  #search .pagefind-ui__filter-panel fieldset {
+    display: flex;
+    flex-direction: column;
+  }
+  #search .pagefind-ui__filter-block:has(input[name="order"]) {
+    order: 1;
+  }
+  #search .pagefind-ui__filter-block:has(input[name="family"]) {
+    order: 2;
+  }
+  #search .pagefind-ui__filter-block:has(input[name="genus"]) {
+    order: 3;
+  }
+
   #search .pagefind-ui__filter-name {
     color: var(--pagefind-ui-text);
     font-weight: 600;
@@ -169,12 +185,20 @@ const pageFindCssPath = join(import.meta.env.BASE_URL, "pagefind/pagefind-ui.css
 <script src={pageFindJsPath} type="text/javascript" is:inline></script>
 
 <script>
+  interface PagefindRanking {
+    termFrequency?: number;
+    pageLength?: number;
+    termSaturation?: number;
+    termSimilarity?: number;
+  }
+
   interface PagefindUIOptions {
     element: string;
     showSubResults?: boolean;
     showImages?: boolean;
     pageSize?: number;
     showEmptyFilters?: boolean;
+    ranking?: PagefindRanking;
   }
 
   interface PagefindUIInstance {
@@ -185,24 +209,124 @@ const pageFindCssPath = join(import.meta.env.BASE_URL, "pagefind/pagefind-ui.css
     new (options: PagefindUIOptions): PagefindUIInstance;
   }
 
+  interface PagefindResultData {
+    url: string;
+    meta: { title?: string; url?: string };
+  }
+
+  interface PagefindModule {
+    search: (
+      term: string,
+      options?: { filters?: Record<string, string[]> },
+    ) => Promise<{
+      results: { data: () => Promise<PagefindResultData> }[];
+    } | null>;
+  }
+
   declare const PagefindUI: PagefindUIConstructor;
+
+  const PAGE_SIZE = 15;
+  // Same file the Pagefind UI loads, so both share one module instance (and
+  // the ranking options the UI sets on it).
+  const PAGEFIND_MODULE = "/pagefind/pagefind.js";
+
+  // Species pages repeat their own genus and epithet across long synonym
+  // lists, so Pagefind's default ranking favours short pages and buries
+  // large ones (e.g. "Rattus rattus" ranked 12th). Ignoring page length and
+  // raw term counts lets the weighted species-name heading decide.
+  const RANKING: PagefindRanking = { pageLength: 0, termFrequency: 0 };
+
+  let pagefindModule: Promise<PagefindModule> | undefined;
+  const loadPagefind = (): Promise<PagefindModule> =>
+    (pagefindModule ??= import(
+      /* @vite-ignore */ PAGEFIND_MODULE
+    ) as Promise<PagefindModule>);
+
+  const normalizeName = (text: string) =>
+    text.toLowerCase().replace(/[_\s]+/g, " ").trim();
+
+  function selectedFilters(root: HTMLElement): Record<string, string[]> {
+    const filters: Record<string, string[]> = {};
+    root
+      .querySelectorAll<HTMLInputElement>(
+        ".pagefind-ui__filter-panel input[type='checkbox']:checked",
+      )
+      .forEach((input) => (filters[input.name] ??= []).push(input.value));
+    return filters;
+  }
+
+  /**
+   * Moves the result whose title (the species name) equals the query to the
+   * top of the list. Pagefind has no phrase matching, so a query such as
+   * "Rattus rattus" also matches every page that mentions "rattus". The UI's
+   * DOM is owned by Pagefind, so the result is reordered with a CSS `order`
+   * rule on the flex list instead of by moving nodes.
+   */
+  function setUpExactMatchPinning(root: HTMLElement): void {
+    const style = document.createElement("style");
+    document.head.append(style);
+    let latestRun = 0;
+    let timer: number | undefined;
+
+    async function pin(): Promise<void> {
+      const run = ++latestRun;
+      const input = root.querySelector<HTMLInputElement>(
+        ".pagefind-ui__search-input",
+      );
+      const query = normalizeName(input?.value ?? "");
+      if (!query) {
+        style.textContent = "";
+        return;
+      }
+      const pagefind = await loadPagefind();
+      const search = await pagefind.search(query, {
+        filters: selectedFilters(root),
+      });
+      if (!search || run !== latestRun) return;
+      const shown = await Promise.all(
+        search.results.slice(0, PAGE_SIZE).map((result) => result.data()),
+      );
+      if (run !== latestRun) return;
+      const match = shown.find(
+        (data) => normalizeName(data.meta.title ?? "") === query,
+      );
+      const href = match ? (match.meta.url ?? match.url) : undefined;
+      style.textContent = href
+        ? `#search .pagefind-ui__result:has(a.pagefind-ui__result-link[href="${CSS.escape(href)}"]) { order: -1; }`
+        : "";
+    }
+
+    const schedule = () => {
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => void pin(), 300);
+    };
+    root.addEventListener("input", schedule);
+    root.addEventListener("change", schedule);
+    schedule();
+  }
 
   function handlePagefindInit(): void {
     if (window.location.pathname.includes('/explore')) {
       return;
     }
+    const root = document.querySelector<HTMLElement>("#search");
+    if (!root) return;
     const pui = new PagefindUI({
       element: '#search',
-      showSubResults: true,
+      // Results always open the species page itself rather than a section
+      // anchor within it.
+      showSubResults: false,
       showImages: false,
-      pageSize: 15,
+      pageSize: PAGE_SIZE,
       showEmptyFilters: false,
+      ranking: RANKING,
     });
     const params = new URLSearchParams(window.location.search);
     const query = params.get('q') || params.get('query');
     if (query) {
       pui.triggerSearch(query);
     }
+    setUpExactMatchPinning(root);
   }
 
   window.addEventListener('DOMContentLoaded', handlePagefindInit);

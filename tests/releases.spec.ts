@@ -306,8 +306,12 @@ test("detail pages render JSON changes through tables", async ({ page }) => {
   await expect(page.locator("table").first().locator("tbody tr")).toHaveCount(
     3,
   );
+  // 4,683 changes are paginated 500 per page.
   await expect(page.locator("table").nth(1).locator("tbody tr")).toHaveCount(
-    4683,
+    500,
+  );
+  await expect(page.getByTestId("diff-range")).toHaveText(
+    "Showing 1–500 of 4,683",
   );
   const allChangesTable = page.locator("table").nth(1);
   const pipeSeparatedRow = allChangesTable.locator("tbody tr").filter({
@@ -336,6 +340,35 @@ test("detail pages render JSON changes through tables", async ({ page }) => {
   await expect(page.locator(".overflow-x-auto").nth(1)).toHaveClass(
     /rounded-2xl/,
   );
+});
+
+test("all changes table is paginated", async ({ page }) => {
+  await page.goto("/releases/all-diffs/2.1");
+  const pager = page.getByRole("navigation", { name: "All changes pages" });
+  await expect(pager.locator('[aria-current="page"]')).toHaveText("1");
+  await expect(pager.locator('a[rel="prev"]')).toHaveCount(0);
+
+  await pager.locator('a[rel="next"]').click();
+  await expect(page).toHaveURL(/\/releases\/all-diffs\/2\.1\/2\/?$/);
+  await expect(page.getByTestId("diff-range")).toHaveText(
+    "Showing 501–1,000 of 4,683",
+  );
+  // The per-category summary is only shown on the first page.
+  await expect(page.getByText("Field changes by type")).toHaveCount(0);
+  await expect(page.locator("table").first().locator("tbody tr")).toHaveCount(
+    500,
+  );
+
+  await page.goto("/releases/all-diffs/2.1/10");
+  await expect(page.getByTestId("diff-range")).toHaveText(
+    "Showing 4,501–4,683 of 4,683",
+  );
+  await expect(page.locator("table").first().locator("tbody tr")).toHaveCount(
+    183,
+  );
+  await expect(pager.locator('a[rel="next"]')).toHaveCount(0);
+  await pager.locator('a[rel="prev"]').click();
+  await expect(page).toHaveURL(/\/releases\/all-diffs\/2\.1\/9\/?$/);
 });
 
 test("aggregated taxonomy changes page renders release metadata", async ({
