@@ -1,9 +1,11 @@
 import { useEffect, useMemo, useRef, useState } from "preact/hooks";
 import * as Plot from "@observablehq/plot";
 import type { Feature, FeatureCollection } from "geojson";
-import { convertTopoToGeoJson } from "../../libs/country_utils";
+import {
+  convertTopoToGeoJson,
+  MDD_REGIONS_MAP_URL,
+} from "../../libs/country_utils";
 
-const COUNTRY_MAP_URL = "/map/countries-50m.json";
 type ProjectionOption = Plot.PlotOptions["projection"];
 
 interface CountryMapProps {
@@ -49,7 +51,7 @@ function useContainerWidth(
 
 interface FeatureDatum {
   count: number | undefined;
-  iso2: string | undefined;
+  code: string | undefined;
 }
 
 const isPointFeature = (feature: Feature): boolean =>
@@ -76,7 +78,7 @@ export default function CountryMap({
 
     async function loadWorld() {
       try {
-        const response = await fetch(COUNTRY_MAP_URL);
+        const response = await fetch(MDD_REGIONS_MAP_URL);
         if (!response.ok)
           throw new Error(`Failed to fetch map: ${response.statusText}`);
         const topoData = await response.json();
@@ -107,12 +109,11 @@ export default function CountryMap({
     if (!world?.features?.length) return cache;
 
     for (const feature of world.features) {
-      const iso2 = feature.properties?.ISO_A2 as string | undefined;
-      const key = iso2?.toUpperCase();
-      const count = key
-        ? (normalizedStats.get(key) as number | undefined)
+      const code = (feature.properties?.mdd_code as string | undefined)?.toUpperCase();
+      const count = code
+        ? (normalizedStats.get(code) as number | undefined)
         : undefined;
-      cache.set(feature, { count, iso2: key });
+      cache.set(feature, { count, code });
     }
 
     return cache;
@@ -158,7 +159,7 @@ export default function CountryMap({
           tip: {
             channels: {
               Country: (d: Feature) =>
-                d.properties?.mdd_name ?? d.properties?.NAME ?? "Unknown",
+                d.properties?.name ?? "Unknown",
               "Species Count": (d: Feature) =>
                 featureCache.get(d)?.count ?? "No data",
             },
@@ -176,12 +177,12 @@ export default function CountryMap({
           },
 
           href: (d: Feature) => {
-            const { iso2 } = featureCache.get(d) ?? {};
-            return iso2 ? `/country/${iso2}` : undefined;
+            const { code } = featureCache.get(d) ?? {};
+            return code ? `/country/${code}` : undefined;
           },
           ariaLabel: (d: Feature) => {
             const countryName =
-              d.properties?.mdd_name ?? d.properties?.NAME ?? "Unknown";
+              d.properties?.name ?? "Unknown";
             return `View species for ${countryName}`;
           },
         }),

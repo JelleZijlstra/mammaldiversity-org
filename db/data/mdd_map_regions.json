@@ -1,0 +1,1808 @@
+{
+  "source": {
+    "dataset": "Natural Earth ne_50m_admin_0_map_units",
+    "version": "v5.1.2",
+    "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_50m_admin_0_map_units.geojson",
+    "attribution": "Natural Earth, modified to match MDD country distribution and biogeographic boundaries"
+  },
+  "notes": [
+    "Keys are MDD region codes (country_region_code.json). 'ne' lists Natural Earth GU_A3 units merged into the region.",
+    "'clip' moves polygon parts whose bounding-box centre falls in bbox [west, south, east, north] out of the 'from' region.",
+    "'marker' [lon, lat] adds a point so small islands stay visible; regions without polygons are drawn as markers only."
+  ],
+  "unassigned": {
+    "IOT": "British Indian Ocean Territory: no MDD region",
+    "SPM": "St. Pierre and Miquelon: no MDD region",
+    "MAF": "St-Martin (French half of the island): MDD lists Sint Maarten only",
+    "AND": "Andorra: no MDD region",
+    "KAS": "Siachen Glacier: disputed between India and Pakistan"
+  },
+  "regions": {
+    "AC": {
+      "name": "Ascension",
+      "clip": {
+        "from": "SH",
+        "bbox": [
+          -14.6,
+          -8.2,
+          -14.1,
+          -7.7
+        ]
+      },
+      "marker": [
+        -14.36,
+        -7.95
+      ]
+    },
+    "AE": {
+      "name": "United Arab Emirates",
+      "ne": [
+        "ARE"
+      ]
+    },
+    "AF": {
+      "name": "Afghanistan",
+      "ne": [
+        "AFG"
+      ]
+    },
+    "AG": {
+      "name": "Antigua and Barbuda",
+      "ne": [
+        "ACA",
+        "ACB"
+      ],
+      "marker": [
+        -61.8,
+        17.06
+      ]
+    },
+    "AI": {
+      "name": "Anguilla",
+      "ne": [
+        "AIA"
+      ],
+      "marker": [
+        -63.05,
+        18.22
+      ]
+    },
+    "AL": {
+      "name": "Albania",
+      "ne": [
+        "ALB"
+      ]
+    },
+    "AM": {
+      "name": "Armenia",
+      "ne": [
+        "ARM"
+      ]
+    },
+    "AO": {
+      "name": "Angola",
+      "ne": [
+        "AGO"
+      ]
+    },
+    "AQ": {
+      "name": "Antarctica",
+      "ne": [
+        "ATA"
+      ]
+    },
+    "AR": {
+      "name": "Argentina",
+      "ne": [
+        "ARG"
+      ]
+    },
+    "AS": {
+      "name": "American Samoa",
+      "ne": [
+        "ASM"
+      ],
+      "marker": [
+        -170.7,
+        -14.31
+      ]
+    },
+    "AT": {
+      "name": "Austria",
+      "ne": [
+        "AUT"
+      ]
+    },
+    "AU": {
+      "name": "Australia",
+      "ne": [
+        "ATC",
+        "AUS",
+        "HMD"
+      ]
+    },
+    "AW": {
+      "name": "Aruba",
+      "ne": [
+        "ABW"
+      ],
+      "marker": [
+        -69.97,
+        12.52
+      ]
+    },
+    "AZ": {
+      "name": "Azerbaijan",
+      "ne": [
+        "AZE"
+      ]
+    },
+    "AZO": {
+      "name": "Azores",
+      "ne": [
+        "PAZ"
+      ],
+      "marker": [
+        -28.0,
+        38.5
+      ]
+    },
+    "BA": {
+      "name": "Bosnia and Herzegovina",
+      "ne": [
+        "BHF",
+        "BIS"
+      ]
+    },
+    "BB": {
+      "name": "Barbados",
+      "ne": [
+        "BRB"
+      ],
+      "marker": [
+        -59.54,
+        13.19
+      ]
+    },
+    "BD": {
+      "name": "Bangladesh",
+      "ne": [
+        "BGD"
+      ]
+    },
+    "BE": {
+      "name": "Belgium",
+      "ne": [
+        "BCR",
+        "BFR",
+        "BWR"
+      ]
+    },
+    "BF": {
+      "name": "Burkina Faso",
+      "ne": [
+        "BFA"
+      ]
+    },
+    "BG": {
+      "name": "Bulgaria",
+      "ne": [
+        "BGR"
+      ]
+    },
+    "BH": {
+      "name": "Bahrain",
+      "ne": [
+        "BHR"
+      ],
+      "marker": [
+        50.56,
+        26.07
+      ]
+    },
+    "BI": {
+      "name": "Burundi",
+      "ne": [
+        "BDI"
+      ]
+    },
+    "BJ": {
+      "name": "Benin",
+      "ne": [
+        "BEN"
+      ]
+    },
+    "BL": {
+      "name": "Saint Barthélemy",
+      "ne": [
+        "BLM"
+      ],
+      "marker": [
+        -62.84,
+        17.9
+      ]
+    },
+    "BM": {
+      "name": "Bermuda",
+      "ne": [
+        "BMU"
+      ],
+      "marker": [
+        -64.75,
+        32.31
+      ]
+    },
+    "BN": {
+      "name": "Brunei",
+      "ne": [
+        "BRN"
+      ]
+    },
+    "BO": {
+      "name": "Bolivia",
+      "ne": [
+        "BOL"
+      ]
+    },
+    "BON": {
+      "name": "Bonaire",
+      "ne": [
+        "NLY"
+      ],
+      "marker": [
+        -68.28,
+        12.18
+      ]
+    },
+    "BR": {
+      "name": "Brazil",
+      "ne": [
+        "BRA"
+      ]
+    },
+    "BS": {
+      "name": "Bahamas",
+      "ne": [
+        "BHS"
+      ]
+    },
+    "BT": {
+      "name": "Bhutan",
+      "ne": [
+        "BTN"
+      ]
+    },
+    "BV": {
+      "name": "Bouvet Island",
+      "marker": [
+        3.41,
+        -54.42
+      ]
+    },
+    "BW": {
+      "name": "Botswana",
+      "ne": [
+        "BWA"
+      ]
+    },
+    "BY": {
+      "name": "Belarus",
+      "ne": [
+        "BLR"
+      ]
+    },
+    "BZ": {
+      "name": "Belize",
+      "ne": [
+        "BLZ"
+      ]
+    },
+    "CA": {
+      "name": "Canada",
+      "ne": [
+        "CAN"
+      ]
+    },
+    "CD": {
+      "name": "Democratic Republic of the Congo",
+      "ne": [
+        "COD"
+      ]
+    },
+    "CF": {
+      "name": "Central African Republic",
+      "ne": [
+        "CAF"
+      ]
+    },
+    "CG": {
+      "name": "Republic of the Congo",
+      "ne": [
+        "COG"
+      ]
+    },
+    "CH": {
+      "name": "Switzerland",
+      "ne": [
+        "CHE"
+      ]
+    },
+    "CI": {
+      "name": "Cote d'Ivoire",
+      "ne": [
+        "CIV"
+      ]
+    },
+    "CK": {
+      "name": "Cook Islands",
+      "ne": [
+        "COK"
+      ],
+      "marker": [
+        -159.78,
+        -21.24
+      ]
+    },
+    "CL": {
+      "name": "Chile",
+      "ne": [
+        "CHL"
+      ]
+    },
+    "CM": {
+      "name": "Cameroon",
+      "ne": [
+        "CMR"
+      ]
+    },
+    "CN": {
+      "name": "China",
+      "ne": [
+        "CHN",
+        "HKG",
+        "MAC"
+      ]
+    },
+    "CNY": {
+      "name": "Canary Islands",
+      "clip": {
+        "from": "ES",
+        "bbox": [
+          -18.5,
+          27.4,
+          -13.2,
+          29.5
+        ]
+      },
+      "marker": [
+        -15.6,
+        28.29
+      ]
+    },
+    "CO": {
+      "name": "Colombia",
+      "ne": [
+        "COL"
+      ]
+    },
+    "COC": {
+      "name": "Cocos Islands",
+      "ne": [
+        "CCK"
+      ],
+      "marker": [
+        96.87,
+        -12.16
+      ]
+    },
+    "CR": {
+      "name": "Costa Rica",
+      "ne": [
+        "CRI"
+      ]
+    },
+    "CU": {
+      "name": "Cuba",
+      "ne": [
+        "CUB"
+      ]
+    },
+    "CV": {
+      "name": "Cape Verde",
+      "ne": [
+        "CPV"
+      ],
+      "marker": [
+        -23.6,
+        15.12
+      ]
+    },
+    "CW": {
+      "name": "Curaçao",
+      "ne": [
+        "CUW"
+      ],
+      "marker": [
+        -68.99,
+        12.17
+      ]
+    },
+    "CX": {
+      "name": "Christmas Island",
+      "ne": [
+        "CXR"
+      ],
+      "marker": [
+        105.63,
+        -10.49
+      ]
+    },
+    "CY": {
+      "name": "Cyprus",
+      "ne": [
+        "CYN",
+        "CYP"
+      ]
+    },
+    "CZ": {
+      "name": "Czech Republic",
+      "ne": [
+        "CZE"
+      ]
+    },
+    "DE": {
+      "name": "Germany",
+      "ne": [
+        "DEU"
+      ]
+    },
+    "DJ": {
+      "name": "Djibouti",
+      "ne": [
+        "DJI"
+      ]
+    },
+    "DK": {
+      "name": "Denmark",
+      "ne": [
+        "DNK"
+      ]
+    },
+    "DM": {
+      "name": "Dominica",
+      "ne": [
+        "DMA"
+      ],
+      "marker": [
+        -61.37,
+        15.41
+      ]
+    },
+    "DO": {
+      "name": "Dominican Republic",
+      "ne": [
+        "DOM"
+      ]
+    },
+    "DZ": {
+      "name": "Algeria",
+      "ne": [
+        "DZA"
+      ]
+    },
+    "EC": {
+      "name": "Ecuador",
+      "ne": [
+        "ECU"
+      ]
+    },
+    "EC-GAL": {
+      "name": "Galápagos Islands",
+      "clip": {
+        "from": "EC",
+        "bbox": [
+          -92.2,
+          -1.6,
+          -89.0,
+          1.7
+        ]
+      },
+      "marker": [
+        -90.6,
+        -0.65
+      ]
+    },
+    "EE": {
+      "name": "Estonia",
+      "ne": [
+        "EST"
+      ]
+    },
+    "EG": {
+      "name": "Egypt",
+      "ne": [
+        "EGY"
+      ]
+    },
+    "ER": {
+      "name": "Eritrea",
+      "ne": [
+        "ERI"
+      ]
+    },
+    "ES": {
+      "name": "Spain",
+      "ne": [
+        "ESP"
+      ]
+    },
+    "ET": {
+      "name": "Ethiopia",
+      "ne": [
+        "ETH"
+      ]
+    },
+    "FI": {
+      "name": "Finland",
+      "ne": [
+        "ALD",
+        "FIN"
+      ]
+    },
+    "FJ": {
+      "name": "Fiji",
+      "ne": [
+        "FJI"
+      ]
+    },
+    "FK": {
+      "name": "Falkland Islands",
+      "ne": [
+        "FLK"
+      ]
+    },
+    "FM": {
+      "name": "Micronesia",
+      "ne": [
+        "FSM"
+      ],
+      "marker": [
+        158.25,
+        6.92
+      ]
+    },
+    "FO": {
+      "name": "Faroe",
+      "ne": [
+        "FRO"
+      ],
+      "marker": [
+        -6.91,
+        61.89
+      ]
+    },
+    "FR": {
+      "name": "France",
+      "ne": [
+        "FXX",
+        "MCO"
+      ]
+    },
+    "GA": {
+      "name": "Gabon",
+      "ne": [
+        "GAB"
+      ]
+    },
+    "GB": {
+      "name": "United Kingdom",
+      "ne": [
+        "ENG",
+        "GGY",
+        "IMN",
+        "JEY",
+        "NIR",
+        "SCT",
+        "WLS"
+      ]
+    },
+    "GD": {
+      "name": "Grenada",
+      "ne": [
+        "GRD"
+      ],
+      "marker": [
+        -61.68,
+        12.12
+      ]
+    },
+    "GE": {
+      "name": "Georgia",
+      "ne": [
+        "GEG"
+      ]
+    },
+    "GF": {
+      "name": "French Guiana",
+      "ne": [
+        "GUF"
+      ]
+    },
+    "GH": {
+      "name": "Ghana",
+      "ne": [
+        "GHA"
+      ]
+    },
+    "GL": {
+      "name": "Greenland",
+      "ne": [
+        "GRL"
+      ]
+    },
+    "GM": {
+      "name": "Gambia",
+      "ne": [
+        "GMB"
+      ]
+    },
+    "GN": {
+      "name": "Guinea",
+      "ne": [
+        "GIN"
+      ]
+    },
+    "GP": {
+      "name": "Guadeloupe",
+      "ne": [
+        "GLP"
+      ],
+      "marker": [
+        -61.55,
+        16.25
+      ]
+    },
+    "GQ": {
+      "name": "Equatorial Guinea",
+      "ne": [
+        "GNQ"
+      ]
+    },
+    "GR": {
+      "name": "Greece",
+      "ne": [
+        "GRC"
+      ]
+    },
+    "GS": {
+      "name": "South Georgia and the South Sandwich Islands",
+      "ne": [
+        "SGS"
+      ],
+      "marker": [
+        -36.75,
+        -54.43
+      ]
+    },
+    "GT": {
+      "name": "Guatemala",
+      "ne": [
+        "GTM"
+      ]
+    },
+    "GU": {
+      "name": "Guam",
+      "ne": [
+        "GUM"
+      ],
+      "marker": [
+        144.79,
+        13.44
+      ]
+    },
+    "GW": {
+      "name": "Guinea-Bissau",
+      "ne": [
+        "GNB"
+      ]
+    },
+    "GY": {
+      "name": "Guyana",
+      "ne": [
+        "GUY"
+      ]
+    },
+    "HN": {
+      "name": "Honduras",
+      "ne": [
+        "HND"
+      ]
+    },
+    "HR": {
+      "name": "Croatia",
+      "ne": [
+        "HRV"
+      ]
+    },
+    "HT": {
+      "name": "Haiti",
+      "ne": [
+        "HTI"
+      ]
+    },
+    "HU": {
+      "name": "Hungary",
+      "ne": [
+        "HUN"
+      ]
+    },
+    "ID": {
+      "name": "Indonesia",
+      "ne": [
+        "IDN"
+      ]
+    },
+    "IE": {
+      "name": "Ireland",
+      "ne": [
+        "IRL"
+      ]
+    },
+    "IL": {
+      "name": "Israel",
+      "ne": [
+        "ISR"
+      ]
+    },
+    "IN": {
+      "name": "India",
+      "ne": [
+        "IND"
+      ]
+    },
+    "IN-ANI": {
+      "name": "Andaman and Nicobar Islands",
+      "clip": {
+        "from": "IN",
+        "bbox": [
+          92.0,
+          6.5,
+          94.2,
+          14.0
+        ]
+      },
+      "marker": [
+        92.75,
+        11.7
+      ]
+    },
+    "IQ": {
+      "name": "Iraq",
+      "ne": [
+        "IRQ"
+      ]
+    },
+    "IR": {
+      "name": "Iran",
+      "ne": [
+        "IRN"
+      ]
+    },
+    "IS": {
+      "name": "Iceland",
+      "ne": [
+        "ISL"
+      ]
+    },
+    "IT": {
+      "name": "Italy",
+      "ne": [
+        "ITA",
+        "SMR",
+        "VAT"
+      ]
+    },
+    "JM": {
+      "name": "Jamaica",
+      "ne": [
+        "JAM"
+      ]
+    },
+    "JO": {
+      "name": "Jordan",
+      "ne": [
+        "JOR"
+      ]
+    },
+    "JP": {
+      "name": "Japan",
+      "ne": [
+        "JPN"
+      ]
+    },
+    "KE": {
+      "name": "Kenya",
+      "ne": [
+        "KEN"
+      ]
+    },
+    "KG": {
+      "name": "Kyrgyzstan",
+      "ne": [
+        "KGZ"
+      ]
+    },
+    "KH": {
+      "name": "Cambodia",
+      "ne": [
+        "KHM"
+      ]
+    },
+    "KI": {
+      "name": "Kiribati",
+      "ne": [
+        "KIR"
+      ],
+      "marker": [
+        173.0,
+        1.42
+      ]
+    },
+    "KM": {
+      "name": "Comoros",
+      "ne": [
+        "COM"
+      ],
+      "marker": [
+        43.87,
+        -11.88
+      ]
+    },
+    "KN": {
+      "name": "Saint Kitts and Nevis",
+      "ne": [
+        "KNA"
+      ],
+      "marker": [
+        -62.73,
+        17.34
+      ]
+    },
+    "KP": {
+      "name": "North Korea",
+      "ne": [
+        "PRK"
+      ]
+    },
+    "KR": {
+      "name": "South Korea",
+      "ne": [
+        "KOR"
+      ]
+    },
+    "KW": {
+      "name": "Kuwait",
+      "ne": [
+        "KWT"
+      ]
+    },
+    "KY": {
+      "name": "Cayman Islands",
+      "ne": [
+        "CYM"
+      ],
+      "marker": [
+        -81.25,
+        19.31
+      ]
+    },
+    "KZ": {
+      "name": "Kazakhstan",
+      "ne": [
+        "KAZ"
+      ]
+    },
+    "LA": {
+      "name": "Laos",
+      "ne": [
+        "LAO"
+      ]
+    },
+    "LB": {
+      "name": "Lebanon",
+      "ne": [
+        "LBN"
+      ]
+    },
+    "LC": {
+      "name": "Saint Lucia",
+      "ne": [
+        "LCA"
+      ],
+      "marker": [
+        -60.98,
+        13.91
+      ]
+    },
+    "LI": {
+      "name": "Liechtenstein",
+      "ne": [
+        "LIE"
+      ],
+      "marker": [
+        9.55,
+        47.17
+      ]
+    },
+    "LK": {
+      "name": "Sri Lanka",
+      "ne": [
+        "LKA"
+      ]
+    },
+    "LR": {
+      "name": "Liberia",
+      "ne": [
+        "LBR"
+      ]
+    },
+    "LS": {
+      "name": "Lesotho",
+      "ne": [
+        "LSO"
+      ]
+    },
+    "LT": {
+      "name": "Lithuania",
+      "ne": [
+        "LTU"
+      ]
+    },
+    "LU": {
+      "name": "Luxembourg",
+      "ne": [
+        "LUX"
+      ]
+    },
+    "LV": {
+      "name": "Latvia",
+      "ne": [
+        "LVA"
+      ]
+    },
+    "LY": {
+      "name": "Libya",
+      "ne": [
+        "LBY"
+      ]
+    },
+    "MA": {
+      "name": "Morocco",
+      "ne": [
+        "MAR",
+        "SAH"
+      ]
+    },
+    "MAD": {
+      "name": "Madeira",
+      "ne": [
+        "PMD"
+      ],
+      "marker": [
+        -16.95,
+        32.76
+      ]
+    },
+    "MD": {
+      "name": "Moldova",
+      "ne": [
+        "MDA"
+      ]
+    },
+    "ME": {
+      "name": "Montenegro",
+      "ne": [
+        "MNE"
+      ]
+    },
+    "MG": {
+      "name": "Madagascar",
+      "ne": [
+        "MDG"
+      ]
+    },
+    "MH": {
+      "name": "Marshall Islands",
+      "ne": [
+        "MHL"
+      ],
+      "marker": [
+        171.18,
+        7.13
+      ]
+    },
+    "MK": {
+      "name": "North Macedonia",
+      "ne": [
+        "MKD"
+      ]
+    },
+    "ML": {
+      "name": "Mali",
+      "ne": [
+        "MLI"
+      ]
+    },
+    "MM": {
+      "name": "Myanmar",
+      "ne": [
+        "MMR"
+      ]
+    },
+    "MN": {
+      "name": "Mongolia",
+      "ne": [
+        "MNG"
+      ]
+    },
+    "MP": {
+      "name": "Northern Marianas",
+      "ne": [
+        "MNP"
+      ],
+      "marker": [
+        145.75,
+        15.1
+      ]
+    },
+    "MQ": {
+      "name": "Martinique",
+      "ne": [
+        "MTQ"
+      ],
+      "marker": [
+        -61.02,
+        14.64
+      ]
+    },
+    "MR": {
+      "name": "Mauritania",
+      "ne": [
+        "MRT"
+      ]
+    },
+    "MS": {
+      "name": "Montserrat",
+      "ne": [
+        "MSR"
+      ],
+      "marker": [
+        -62.19,
+        16.74
+      ]
+    },
+    "MT": {
+      "name": "Malta",
+      "ne": [
+        "MLT"
+      ],
+      "marker": [
+        14.38,
+        35.94
+      ]
+    },
+    "MU": {
+      "name": "Mauritius",
+      "ne": [
+        "MUS"
+      ],
+      "marker": [
+        57.55,
+        -20.25
+      ]
+    },
+    "MV": {
+      "name": "Maldives",
+      "ne": [
+        "MDV"
+      ],
+      "marker": [
+        73.22,
+        3.2
+      ]
+    },
+    "MW": {
+      "name": "Malawi",
+      "ne": [
+        "MWI"
+      ]
+    },
+    "MX": {
+      "name": "Mexico",
+      "ne": [
+        "MEX"
+      ]
+    },
+    "MY": {
+      "name": "Malaysia",
+      "ne": [
+        "MYS"
+      ]
+    },
+    "MZ": {
+      "name": "Mozambique",
+      "ne": [
+        "MOZ"
+      ]
+    },
+    "NA": {
+      "name": "Namibia",
+      "ne": [
+        "NAM"
+      ]
+    },
+    "NC": {
+      "name": "New Caledonia",
+      "ne": [
+        "NCL"
+      ]
+    },
+    "NE": {
+      "name": "Niger",
+      "ne": [
+        "NER"
+      ]
+    },
+    "NF": {
+      "name": "Norfolk Island",
+      "ne": [
+        "NFK"
+      ],
+      "marker": [
+        167.95,
+        -29.03
+      ]
+    },
+    "NG": {
+      "name": "Nigeria",
+      "ne": [
+        "NGA"
+      ]
+    },
+    "NI": {
+      "name": "Nicaragua",
+      "ne": [
+        "NIC"
+      ]
+    },
+    "NL": {
+      "name": "Netherlands",
+      "ne": [
+        "NLD"
+      ]
+    },
+    "NO": {
+      "name": "Norway",
+      "ne": [
+        "NJM",
+        "NOR",
+        "NSV"
+      ]
+    },
+    "NP": {
+      "name": "Nepal",
+      "ne": [
+        "NPL"
+      ]
+    },
+    "NR": {
+      "name": "Nauru",
+      "ne": [
+        "NRU"
+      ],
+      "marker": [
+        166.93,
+        -0.52
+      ]
+    },
+    "NU": {
+      "name": "Niue",
+      "ne": [
+        "NIU"
+      ],
+      "marker": [
+        -169.87,
+        -19.05
+      ]
+    },
+    "NZ": {
+      "name": "New Zealand",
+      "ne": [
+        "NZL"
+      ]
+    },
+    "OM": {
+      "name": "Oman",
+      "ne": [
+        "OMN"
+      ]
+    },
+    "PA": {
+      "name": "Panama",
+      "ne": [
+        "PAN"
+      ]
+    },
+    "PE": {
+      "name": "Peru",
+      "ne": [
+        "PER"
+      ]
+    },
+    "PEI": {
+      "name": "Prince Edward Islands",
+      "clip": {
+        "from": "ZA",
+        "bbox": [
+          37.3,
+          -47.2,
+          38.2,
+          -46.5
+        ]
+      },
+      "marker": [
+        37.95,
+        -46.77
+      ]
+    },
+    "PF": {
+      "name": "French Polynesia",
+      "ne": [
+        "PYF"
+      ],
+      "marker": [
+        -149.56,
+        -17.68
+      ]
+    },
+    "PG": {
+      "name": "Papua New Guinea",
+      "ne": [
+        "PNB",
+        "PNX"
+      ]
+    },
+    "PH": {
+      "name": "Philippines",
+      "ne": [
+        "PHL"
+      ]
+    },
+    "PK": {
+      "name": "Pakistan",
+      "ne": [
+        "PAK"
+      ]
+    },
+    "PL": {
+      "name": "Poland",
+      "ne": [
+        "POL"
+      ]
+    },
+    "PN": {
+      "name": "Pitcairn",
+      "ne": [
+        "PCN"
+      ],
+      "marker": [
+        -128.32,
+        -24.37
+      ]
+    },
+    "PR": {
+      "name": "Puerto Rico",
+      "ne": [
+        "PRI"
+      ]
+    },
+    "PS": {
+      "name": "Palestine",
+      "ne": [
+        "GAZ",
+        "WEB"
+      ]
+    },
+    "PT": {
+      "name": "Portugal",
+      "ne": [
+        "PRX"
+      ]
+    },
+    "PW": {
+      "name": "Palau",
+      "ne": [
+        "PLW"
+      ],
+      "marker": [
+        134.58,
+        7.5
+      ]
+    },
+    "PY": {
+      "name": "Paraguay",
+      "ne": [
+        "PRY"
+      ]
+    },
+    "QA": {
+      "name": "Qatar",
+      "ne": [
+        "QAT"
+      ]
+    },
+    "RE": {
+      "name": "Réunion",
+      "ne": [
+        "REU"
+      ],
+      "marker": [
+        55.53,
+        -21.12
+      ]
+    },
+    "RO": {
+      "name": "Romania",
+      "ne": [
+        "ROU"
+      ]
+    },
+    "RS": {
+      "name": "Serbia",
+      "ne": [
+        "SRS",
+        "SRV"
+      ]
+    },
+    "RU": {
+      "name": "Russia",
+      "ne": [
+        "RUS"
+      ]
+    },
+    "RW": {
+      "name": "Rwanda",
+      "ne": [
+        "RWA"
+      ]
+    },
+    "SA": {
+      "name": "Saudi Arabia",
+      "ne": [
+        "SAU"
+      ]
+    },
+    "SAB": {
+      "name": "Saba",
+      "clip": {
+        "from": "BON",
+        "bbox": [
+          -63.3,
+          17.58,
+          -63.18,
+          17.7
+        ]
+      },
+      "marker": [
+        -63.24,
+        17.63
+      ]
+    },
+    "SB": {
+      "name": "Solomon Islands",
+      "ne": [
+        "SLB"
+      ]
+    },
+    "SC": {
+      "name": "Seychelles",
+      "ne": [
+        "SYC"
+      ],
+      "marker": [
+        55.45,
+        -4.68
+      ]
+    },
+    "SD": {
+      "name": "Sudan",
+      "ne": [
+        "SDN"
+      ]
+    },
+    "SE": {
+      "name": "Sweden",
+      "ne": [
+        "SWE"
+      ]
+    },
+    "SG": {
+      "name": "Singapore",
+      "ne": [
+        "SGP"
+      ],
+      "marker": [
+        103.82,
+        1.35
+      ]
+    },
+    "SH": {
+      "name": "Saint Helena",
+      "ne": [
+        "SHN"
+      ],
+      "marker": [
+        -5.72,
+        -15.96
+      ]
+    },
+    "SI": {
+      "name": "Slovenia",
+      "ne": [
+        "SVN"
+      ]
+    },
+    "SK": {
+      "name": "Slovakia",
+      "ne": [
+        "SVK"
+      ]
+    },
+    "SL": {
+      "name": "Sierra Leone",
+      "ne": [
+        "SLE"
+      ]
+    },
+    "SN": {
+      "name": "Senegal",
+      "ne": [
+        "SEN"
+      ]
+    },
+    "SO": {
+      "name": "Somalia",
+      "ne": [
+        "SOL",
+        "SOM"
+      ]
+    },
+    "SR": {
+      "name": "Suriname",
+      "ne": [
+        "SUR"
+      ]
+    },
+    "SS": {
+      "name": "South Sudan",
+      "ne": [
+        "SDS"
+      ]
+    },
+    "ST": {
+      "name": "São Tomé and Príncipe",
+      "ne": [
+        "STP"
+      ],
+      "marker": [
+        6.61,
+        0.19
+      ]
+    },
+    "STE": {
+      "name": "Sint Eustatius",
+      "clip": {
+        "from": "BON",
+        "bbox": [
+          -63.02,
+          17.45,
+          -62.92,
+          17.55
+        ]
+      },
+      "marker": [
+        -62.98,
+        17.49
+      ]
+    },
+    "SV": {
+      "name": "El Salvador",
+      "ne": [
+        "SLV"
+      ]
+    },
+    "SX": {
+      "name": "Sint Maarten",
+      "ne": [
+        "SXM"
+      ],
+      "marker": [
+        -63.06,
+        18.04
+      ]
+    },
+    "SY": {
+      "name": "Syria",
+      "ne": [
+        "SYR"
+      ]
+    },
+    "SZ": {
+      "name": "Eswatini",
+      "ne": [
+        "SWZ"
+      ]
+    },
+    "TC": {
+      "name": "Turks and Caicos Islands",
+      "ne": [
+        "TCA"
+      ],
+      "marker": [
+        -71.8,
+        21.69
+      ]
+    },
+    "TD": {
+      "name": "Chad",
+      "ne": [
+        "TCD"
+      ]
+    },
+    "TF": {
+      "name": "French Southern and Antarctic Lands",
+      "ne": [
+        "ATF"
+      ]
+    },
+    "TG": {
+      "name": "Togo",
+      "ne": [
+        "TGO"
+      ]
+    },
+    "TH": {
+      "name": "Thailand",
+      "ne": [
+        "THA"
+      ]
+    },
+    "TJ": {
+      "name": "Tajikistan",
+      "ne": [
+        "TJK"
+      ]
+    },
+    "TK": {
+      "name": "Tokelau",
+      "ne": [
+        "TKL"
+      ],
+      "marker": [
+        -171.85,
+        -9.2
+      ]
+    },
+    "TL": {
+      "name": "East Timor",
+      "ne": [
+        "TLS"
+      ]
+    },
+    "TM": {
+      "name": "Turkmenistan",
+      "ne": [
+        "TKM"
+      ]
+    },
+    "TN": {
+      "name": "Tunisia",
+      "ne": [
+        "TUN"
+      ]
+    },
+    "TO": {
+      "name": "Tonga",
+      "ne": [
+        "TON"
+      ],
+      "marker": [
+        -175.2,
+        -21.18
+      ]
+    },
+    "TR": {
+      "name": "Turkey",
+      "ne": [
+        "TUR"
+      ]
+    },
+    "TT": {
+      "name": "Trinidad and Tobago",
+      "ne": [
+        "TTO"
+      ]
+    },
+    "TV": {
+      "name": "Tuvalu",
+      "ne": [
+        "TUV"
+      ],
+      "marker": [
+        179.19,
+        -8.52
+      ]
+    },
+    "TW": {
+      "name": "Taiwan",
+      "ne": [
+        "TWN"
+      ]
+    },
+    "TZ": {
+      "name": "Tanzania",
+      "ne": [
+        "TZA",
+        "TZZ"
+      ]
+    },
+    "UA": {
+      "name": "Ukraine",
+      "ne": [
+        "UKR"
+      ],
+      "clip": {
+        "from": "RU",
+        "bbox": [
+          32.3,
+          44.3,
+          36.8,
+          46.3
+        ],
+        "note": "Crimea, assigned to Ukraine as in MDD"
+      }
+    },
+    "UG": {
+      "name": "Uganda",
+      "ne": [
+        "UGA"
+      ]
+    },
+    "US": {
+      "name": "United States",
+      "ne": [
+        "USA"
+      ]
+    },
+    "UY": {
+      "name": "Uruguay",
+      "ne": [
+        "URY"
+      ]
+    },
+    "UZ": {
+      "name": "Uzbekistan",
+      "ne": [
+        "UZB"
+      ]
+    },
+    "VC": {
+      "name": "Saint Vincent and the Grenadines",
+      "ne": [
+        "VCT"
+      ],
+      "marker": [
+        -61.2,
+        13.25
+      ]
+    },
+    "VE": {
+      "name": "Venezuela",
+      "ne": [
+        "VEN"
+      ]
+    },
+    "VG": {
+      "name": "British Virgin Islands",
+      "ne": [
+        "VGB"
+      ],
+      "marker": [
+        -64.62,
+        18.42
+      ]
+    },
+    "VI": {
+      "name": "United States Virgin Islands",
+      "ne": [
+        "VIR"
+      ],
+      "marker": [
+        -64.9,
+        18.34
+      ]
+    },
+    "VN": {
+      "name": "Vietnam",
+      "ne": [
+        "VNM"
+      ]
+    },
+    "VU": {
+      "name": "Vanuatu",
+      "ne": [
+        "VUT"
+      ]
+    },
+    "WF": {
+      "name": "Wallis and Futuna",
+      "ne": [
+        "WLF"
+      ],
+      "marker": [
+        -176.2,
+        -13.77
+      ]
+    },
+    "WS": {
+      "name": "Samoa",
+      "ne": [
+        "WSM"
+      ],
+      "marker": [
+        -172.1,
+        -13.75
+      ]
+    },
+    "XK": {
+      "name": "Kosovo",
+      "ne": [
+        "KOS"
+      ]
+    },
+    "YE": {
+      "name": "Yemen",
+      "ne": [
+        "YEM"
+      ]
+    },
+    "YT": {
+      "name": "Mayotte",
+      "ne": [
+        "MYT"
+      ],
+      "marker": [
+        45.17,
+        -12.83
+      ]
+    },
+    "ZA": {
+      "name": "South Africa",
+      "ne": [
+        "ZAF"
+      ]
+    },
+    "ZM": {
+      "name": "Zambia",
+      "ne": [
+        "ZMB"
+      ]
+    },
+    "ZW": {
+      "name": "Zimbabwe",
+      "ne": [
+        "ZWE"
+      ]
+    }
+  }
+}

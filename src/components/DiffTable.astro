@@ -24,8 +24,8 @@ const {
   emptyMessage = "No changes were found for this release.",
 } = Astro.props as Props;
 
-const cellClass =
-  "border-b border-spectra-100 px-4 py-3 align-top text-sm text-spectra-800 dark:border-spectra-800/60 dark:text-spectra-200";
+// Release tables can have thousands of rows, so per-row and per-cell styling
+// uses short global classes (defined below) instead of long Tailwind lists.
 ---
 
 <div
@@ -45,13 +45,13 @@ const cellClass =
         </thead>
         <tbody>
           {rows.map((row) => (
-            <tr class="transition-colors even:bg-spectra-50/40 hover:bg-spectra-100/60 dark:even:bg-spectra-800/20 dark:hover:bg-spectra-800/50">
+            <tr class="diff-row">
               {columns.map((column) => {
                 const value = row[column.key];
                 const isEmpty = value === null || value === undefined || value === "";
 
                 return (
-                  <td class={cellClass}>
+                  <td class="diff-cell">
                     {isEmpty
                       ? "—"
                       : column.key === "oldName" || column.key === "newName"
@@ -60,7 +60,7 @@ const cellClass =
                           ? tokenizeDiffText(value).map((token) =>
                               token.type === "link" ? (
                                 <a
-                                  class="underline hover:text-spectra-600 dark:hover:text-spectra-300"
+                                  class="diff-link"
                                   href={token.href}
                                   target="_blank"
                                   rel="noopener noreferrer"
@@ -88,3 +88,15 @@ const cellClass =
     )
   }
 </div>
+
+<style is:global>
+  .diff-row {
+    @apply transition-colors even:bg-spectra-50/40 hover:bg-spectra-100/60 dark:even:bg-spectra-800/20 dark:hover:bg-spectra-800/50;
+  }
+  .diff-cell {
+    @apply border-b border-spectra-100 px-4 py-3 align-top text-sm text-spectra-800 dark:border-spectra-800/60 dark:text-spectra-200;
+  }
+  .diff-link {
+    @apply underline hover:text-spectra-600 dark:hover:text-spectra-300;
+  }
+</style>

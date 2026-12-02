@@ -10,7 +10,7 @@ const { isLastItem, isFirstChild, isOnlyChild } = Astro.props as Props;
 {
   !isLastItem && (
     <span
-      class="absolute top-2 bottom-[-20px] left-[-10px] w-px bg-slate-500"
+      class="tt-line tt-line-down"
       aria-hidden="true"
     />
   )
@@ -18,7 +18,7 @@ const { isLastItem, isFirstChild, isOnlyChild } = Astro.props as Props;
 {
   (isOnlyChild || isFirstChild) && (
     <span
-      class="absolute top-0 h-[13px] left-[-10px] w-px bg-slate-500"
+      class="tt-line tt-line-up"
       aria-hidden="true"
     />
   )

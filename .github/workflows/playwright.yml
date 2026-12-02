@@ -40,6 +40,9 @@ jobs:
       - name: Normalize region data
         run: bun run normalize-region-data
 
+      - name: Build MDD region map
+        run: bun run build-mdd-map
+
       - name: Extract MIL data
         working-directory: db/data
         run: |

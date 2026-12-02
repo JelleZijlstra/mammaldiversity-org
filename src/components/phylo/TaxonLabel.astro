@@ -1,6 +1,4 @@
 ---
-import cntl from "cntl";
-
 interface Props {
   // Additional info to help reader understand the taxon rank
   label?: string;
@@ -11,43 +9,20 @@ interface Props {
 
 const { label, taxonName, url, italic } = Astro.props as Props;
 
-const containerClasses = cntl`
-  my-1
-  text-sm
-  mr-2
-
-`;
-
-const labelClasses = cntl`
-  text-xs
-  text-spectra-800
-  dark:text-spectra-300
-`;
-
-const textClasses = cntl`
-  tracking-wide
-  ${italic ? "italic" : ""}
-`;
-
-const urlClasses = cntl`
-  underline
-  hover:text-spectra-700
-  dark:hover:text-spectra-200
-  ${italic ? "italic" : ""}
-`;
+// Styles for these classes live in TreeTips.astro.
+const nameClass = italic ? "tt-name italic" : "tt-name";
+const linkClass = italic ? "tt-link italic" : "tt-link";
 ---
 
-<div class={containerClasses}>
-  {label && <p class={labelClasses}>{label}</p>}
+<div class="tt-label">
+  {label && <p class="tt-rank">{label}</p>}
   {
     url ? (
-      <>
-        <a class={urlClasses} href={url}>
-          {taxonName}
-        </a>
-      </>
+      <a class={linkClass} href={url}>
+        {taxonName}
+      </a>
     ) : (
-      <p class={textClasses}>{taxonName}</p>
+      <p class={nameClass}>{taxonName}</p>
     )
   }
 </div>

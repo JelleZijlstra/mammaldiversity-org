@@ -43,6 +43,12 @@ const mddSpeciesLink = generateSpeciesPermalink(taxon?.id);
 
 const species = taxon?.genus + " " + taxon?.specificEpithet;
 
+const commonName = taxon?.mainCommonName ? ` (${taxon.mainCommonName})` : "";
+const description =
+  `${species}${commonName}, ${authority}. ` +
+  `A ${taxon?.extinct ? "recently extinct " : ""}mammal species in the family ${taxon?.family}, order ${taxon?.taxonOrder}. ` +
+  `Taxonomy, synonyms, distribution, and IUCN status from the ASM Mammal Diversity Database.`;
+
 const milMetadata = taxon ? getSpeciesMilImages(mddId) : [];
 
 const common_name_class = cntl`
@@ -53,13 +59,13 @@ const common_name_class = cntl`
 `;
 ---
 
-<Page title={`${species} • ${taxon?.mainCommonName}`}>
+<Page title={`${species} • ${taxon?.mainCommonName}`} description={description}>
   <MainPage isIndexed={true}>
     <div class="mx-auto">
-      <div class="text-center item-center mt-8 md:mt-16 mb-4">
+      <div class="text-center mt-8 md:mt-16 mb-4">
         <h1
           class="font-serif text-3xl md:text-5xl italic mb-2"
-          data-pagefind-weight="7"
+          data-pagefind-weight="10"
         >
           {species}
         </h1>

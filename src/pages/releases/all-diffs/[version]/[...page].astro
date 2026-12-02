@@ -1,0 +1,208 @@
+---
+// URL: /releases/all-diffs/[version] (page 1), /releases/all-diffs/[version]/[n]
+// The full field-level diff of a release can run to tens of thousands of rows,
+// so it is split into pages of 500 rows.
+import type { GetStaticPathsOptions, Page as PaginatedPage } from "astro";
+import DiffTable, {
+  type DiffTableColumn,
+  type DiffTableRow,
+} from "../../../../components/DiffTable.astro";
+import PageDivider from "../../../../components/PageDivider.astro";
+import Title from "../../../../components/Title.astro";
+import MainPage from "../../../../layouts/MainPage.astro";
+import Page from "../../../../layouts/Page.astro";
+import PageHeader from "../../../../layouts/PageHeader.astro";
+import {
+  cleanVersion,
+  getDiffReleases,
+  getFieldCategoryCounts,
+  getReleaseDate,
+} from "../../../../../db/diffs";
+import type { DiffRelease } from "../../../../../db/diffs_model";
+import { formatDate } from "../../../../libs/metadata";
+
+export function getStaticPaths({ paginate }: GetStaticPathsOptions) {
+  return getDiffReleases().flatMap((release) =>
+    paginate(release.allChanges as unknown as DiffTableRow[], {
+      params: { version: cleanVersion(release.version) },
+      props: { release },
+      // getStaticPaths runs in its own scope, so this can't be a shared const.
+      pageSize: 500,
+    }),
+  );
+}
+
+interface Props {
+  release: DiffRelease;
+  page: PaginatedPage<DiffTableRow>;
+}
+
+const { release, page } = Astro.props as Props;
+const version = cleanVersion(release.version);
+const date = formatDate(getReleaseDate(release)) ?? "Date unavailable";
+const total = release.allChanges.length;
+
+const basePath = `/releases/all-diffs/${version}`;
+const pageUrl = (n: number) => (n === 1 ? basePath : `${basePath}/${n}`);
+
+// First, last, and up to two pages either side of the current one; gaps become
+// an ellipsis.
+const pageNumbers: (number | "gap")[] = [];
+for (let n = 1; n <= page.lastPage; n++) {
+  const nearCurrent = Math.abs(n - page.currentPage) <= 2;
+  if (n === 1 || n === page.lastPage || nearCurrent) {
+    pageNumbers.push(n);
+  } else if (pageNumbers[pageNumbers.length - 1] !== "gap") {
+    pageNumbers.push("gap");
+  }
+}
+
+const isFirstPage = page.currentPage === 1;
+const pageSuffix =
+  page.lastPage > 1 ? ` (page ${page.currentPage} of ${page.lastPage})` : "";
+
+const columns: DiffTableColumn[] = [
+  { key: "speciesId", label: "Species ID" },
+  { key: "oldName", label: "Old name" },
+  { key: "newName", label: "New name" },
+  { key: "category", label: "Category" },
+  { key: "column", label: "Column" },
+  { key: "oldValue", label: "Old value" },
+  { key: "newValue", label: "New value" },
+];
+
+const summaryColumns: DiffTableColumn[] = [
+  { key: "category", label: "Category" },
+  { key: "count", label: "Changes" },
+];
+const fieldCategoryCounts = Object.entries(
+  getFieldCategoryCounts(release.allChanges),
+).sort(([left], [right]) => left.localeCompare(right));
+
+const linkClass =
+  "rounded-lg px-3 py-1 hover:bg-spectra-100 dark:hover:bg-spectra-800";
+const currentClass =
+  "rounded-lg px-3 py-1 bg-spectra-800 text-spectra-50 dark:bg-spectra-200 dark:text-spectra-950 font-semibold";
+const disabledClass = "rounded-lg px-3 py-1 opacity-40";
+---
+
+<Page
+  title={`MDD v${version} All Changes${pageSuffix}`}
+  description={`Every data change introduced in version ${version} of the ASM Mammal Diversity Database${pageSuffix}.`}
+  isIndexed={false}
+>
+  <MainPage isIndexed={false}>
+    <PageHeader>
+      <Title slot="title" bottomPadding={8}>MDD v{version} All Changes</Title>
+      <div slot="description">
+        <p>
+          Field-level differences from v{cleanVersion(release.prevVersion)} to v{
+            version
+          }, released {date}.
+        </p>
+      </div>
+    </PageHeader>
+    <PageDivider />
+
+    <div class="mx-auto max-w-screen-2xl pb-12">
+      <div
+        class="mb-4 flex flex-wrap items-center justify-between gap-3 text-sm text-spectra-700 dark:text-spectra-300"
+      >
+        <p>{total.toLocaleString()} field changes</p>
+        <a
+          class="underline hover:text-spicy-mix-700 dark:hover:text-spicy-mix-300"
+          href="/releases"
+        >
+          Back to release notes
+        </a>
+      </div>
+
+      {
+        isFirstPage && (
+          <section class="mb-8 max-w-2xl">
+            <h2 class="mb-3 text-lg font-semibold text-spectra-900 dark:text-spectra-100">
+              Field changes by type
+            </h2>
+            <DiffTable
+              columns={summaryColumns}
+              rows={fieldCategoryCounts.map(([category, count]) => ({
+                category: category.replace(/\b\w/g, (letter) =>
+                  letter.toUpperCase(),
+                ),
+                count,
+              }))}
+            />
+          </section>
+        )
+      }
+
+      <div class="mb-3 flex flex-wrap items-baseline justify-between gap-2">
+        <h2 class="text-lg font-semibold text-spectra-900 dark:text-spectra-100">
+          All changes
+        </h2>
+        {
+          total > 0 && (
+            <p
+              class="text-sm text-spectra-700 dark:text-spectra-300"
+              data-testid="diff-range"
+            >
+              {`Showing ${(page.start + 1).toLocaleString()}–${(page.end + 1).toLocaleString()} of ${total.toLocaleString()}`}
+            </p>
+          )
+        }
+      </div>
+      <DiffTable columns={columns} rows={page.data} />
+
+      {
+        page.lastPage > 1 && (
+          <nav
+            aria-label="All changes pages"
+            class="mt-6 flex flex-wrap items-center justify-center gap-1 text-sm text-spectra-800 dark:text-spectra-200"
+          >
+            {page.currentPage > 1 ? (
+              <a
+                class={linkClass}
+                href={pageUrl(page.currentPage - 1)}
+                rel="prev"
+              >
+                ← Previous
+              </a>
+            ) : (
+              <span class={disabledClass} aria-hidden="true">
+                ← Previous
+              </span>
+            )}
+            {pageNumbers.map((n) =>
+              n === "gap" ? (
+                <span class="px-2" aria-hidden="true">
+                  …
+                </span>
+              ) : n === page.currentPage ? (
+                <span class={currentClass} aria-current="page">
+                  {n}
+                </span>
+              ) : (
+                <a class={linkClass} href={pageUrl(n)}>
+                  {n}
+                </a>
+              ),
+            )}
+            {page.currentPage < page.lastPage ? (
+              <a
+                class={linkClass}
+                href={pageUrl(page.currentPage + 1)}
+                rel="next"
+              >
+                Next →
+              </a>
+            ) : (
+              <span class={disabledClass} aria-hidden="true">
+                Next →
+              </span>
+            )}
+          </nav>
+        )
+      }
+    </div>
+  </MainPage>
+</Page>

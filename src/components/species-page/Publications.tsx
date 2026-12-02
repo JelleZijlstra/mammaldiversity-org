@@ -60,10 +60,13 @@ export default function Publications({
     return () => controller.abort();
   }, [name, attempt]);
 
+  // Publications load from Crossref in the browser; the static HTML holds only
+  // placeholder text, so it is kept out of the search index.
   return (
     <section
       className="rounded-2xl p-4 md:p-6 mt-4 border border-spectra-200 dark:border-spectra-700"
       aria-labelledby="publications-heading"
+      data-pagefind-ignore="all"
     >
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <h2

@@ -20,7 +20,7 @@
 
   Behavior
   - Toggle button (when rendered) sets aria-expanded and toggles the nested <ul>
-    visibility using inline styles. The DOM script adds click handlers for
+    visibility using the `hidden` attribute. The DOM script adds click handlers for
     progressive enhancement on the client.
 
   Accessibility
@@ -43,12 +43,12 @@
   </TreeTips>
 
   Notes
-  - Keep toggle element ids unique (toggle-{idx} is local to a list level).
+  - A full tree renders thousands of tips, so markup uses short global classes
+    (styled once below) instead of repeating long Tailwind class lists.
   - The embedded client-side script uses simple DOM APIs; if you prefer a
     framework-reactive approach, replace the script with framework handlers.
 */
 
-import cntl from "cntl";
 import TaxonLabel from "./TaxonLabel.astro";
 import LabelCounts from "./LabelCounts.astro";
 import VerticalLines from "./VerticalLines.astro";
@@ -73,57 +73,24 @@ const { label, taxonName, idx, length, childCount, italic, url, expanded } =
 const isOnlyChild = length === 1;
 const isFirstChild = idx === 0;
 const isLastItem = idx === length - 1;
-
-const containerClasses = cntl`
-  relative
-  ml-2
-  pl-2
-`;
-
-const itemClasses = cntl`
-  flex
-  w-fit
-  gap-2
-  items-center
-  bg-spectra-100
-  dark:bg-spectra-900
-  text-spectra-90
-  dark:text-spectra-50
-  rounded-xl
-  px-4
-  relative
-  my-2
-  opacity-80
-  whitespace-nowrap
-`;
-
-const buttonDivClasses = cntl`
-  border-r
-  border-spectra-800
-  dark:border-spectra-300
-  mr-2
-  text-center
-  text-spectra-800
-  dark:text-spectra-200
-`;
+const hasChildren = childCount !== undefined && childCount > 0;
 ---
 
-<ul class={containerClasses}>
-  <li class="relative pl-6">
+<ul class="tt">
+  <li>
     <VerticalLines
       isLastItem={isLastItem}
       isFirstChild={isFirstChild}
       isOnlyChild={isOnlyChild}
     />
     <HorizontalLines />
-    <div id="taxon-label" class={itemClasses}>
+    <div class="tt-item">
       {
-        childCount !== undefined && childCount > 0 && (
-          <div class={buttonDivClasses}>
+        hasChildren && (
+          <div class="tt-toggle-wrap">
             <button
-              id={`toggle-${idx}`}
-              class="bg-transparent mr-4 text-lg"
-              aria-expanded={expanded}
+              class="tt-toggle"
+              aria-expanded={expanded ? "true" : "false"}
               aria-label={expanded ? "Collapse" : "Expand"}
             >
               {expanded ? "–" : "+"}
@@ -140,29 +107,73 @@ const buttonDivClasses = cntl`
       <LabelCounts childCount={childCount} />
     </div>
 
-    <ul
-      id="children"
-      class="ml-4 children"
-      style={`display: ${expanded ? "block" : "none"}`}
-    >
+    <ul class="tt-children" hidden={!expanded}>
       <slot />
     </ul>
   </li>
 </ul>
 
+<style is:global>
+  .tt {
+    @apply relative ml-2 pl-2;
+  }
+  .tt > li {
+    @apply relative pl-6;
+  }
+  .tt-item {
+    @apply relative my-2 flex w-fit items-center gap-2 whitespace-nowrap rounded-xl bg-spectra-100 px-4 opacity-80 dark:bg-spectra-900 dark:text-spectra-50;
+  }
+  .tt-toggle-wrap {
+    @apply mr-2 border-r border-spectra-800 text-center text-spectra-800 dark:border-spectra-300 dark:text-spectra-200;
+  }
+  .tt-toggle {
+    @apply mr-4 bg-transparent text-lg;
+  }
+  .tt-children {
+    @apply ml-4;
+  }
+  .tt-children[hidden] {
+    display: none;
+  }
+  .tt-line {
+    @apply absolute left-[-10px] bg-slate-500;
+  }
+  .tt-line-down {
+    @apply bottom-[-20px] top-2 w-px;
+  }
+  .tt-line-up {
+    @apply top-0 h-[13px] w-px;
+  }
+  .tt-line-across {
+    @apply top-3 h-px w-[26px];
+  }
+  .tt-label {
+    @apply my-1 mr-2 text-sm;
+  }
+  .tt-rank {
+    @apply text-xs text-spectra-800 dark:text-spectra-300;
+  }
+  .tt-name {
+    @apply tracking-wide;
+  }
+  .tt-link {
+    @apply underline hover:text-spectra-700 dark:hover:text-spectra-200;
+  }
+  .tt-count {
+    @apply text-sm text-spicy-mix-800 dark:text-spicy-mix-200;
+  }
+</style>
+
 <script>
-  const buttons = document.querySelectorAll("button[id^='toggle-']");
-  buttons.forEach((btn) => {
+  document.querySelectorAll<HTMLButtonElement>("button.tt-toggle").forEach((btn) => {
     btn.addEventListener("click", () => {
-      const li = btn.closest("li");
-      if (!li) return;
-      const children = li.querySelector(".children") as HTMLElement | null;
+      const children = btn.closest("li")?.querySelector<HTMLElement>(".tt-children");
       if (!children) return;
       const expanded = btn.getAttribute("aria-expanded") === "true";
       btn.setAttribute("aria-expanded", String(!expanded));
       btn.textContent = expanded ? "+" : "–";
       btn.setAttribute("aria-label", expanded ? "Expand" : "Collapse");
-      children.style.display = expanded ? "none" : "block";
+      children.hidden = expanded;
     });
   });
 </script>

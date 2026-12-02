@@ -3,15 +3,23 @@ import Footer from "../components/Footer.astro";
 import Head from "../components/Head.astro";
 import Header from "../components/Header.astro";
 
-const { title } = Astro.props;
+interface Props {
+  title: string;
+  description?: string;
+  noindex?: boolean;
+  [key: string]: unknown;
+}
+
+const { title, description, noindex } = Astro.props;
 ---
 
 <!doctype html>
 <html lang="en">
-  <Head title={title} />
-  <slot name="head" />
+  <Head title={title} description={description} noindex={noindex}>
+    <slot name="head" />
+  </Head>
   <body class="bg-white dark:bg-black">
-    <div class="relative text-lg p2 isolate pt-8 lg:px-8 dark:text-slate-100">
+    <div class="relative text-lg isolate pt-8 lg:px-8 dark:text-slate-100">
       <Header />
       <slot />
     </div><Footer />

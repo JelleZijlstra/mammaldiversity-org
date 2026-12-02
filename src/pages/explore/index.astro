@@ -43,7 +43,7 @@ const mapClasses = cntl`
 `;
 ---
 
-<Page title="Explore Database">
+<Page title="Explore Database" description="Explore the ASM Mammal Diversity Database by taxon list, taxonomy table, tree, and synonyms.">
   <MainPage>
     <PageHeader>
       <Title slot="title">Explore MDD</Title>
@@ -105,9 +105,11 @@ const mapClasses = cntl`
           </ul>
           <div>
             <p class="text-sm mb-4 max-w-2xl mx-auto">
-              <strong>Notes:</strong> The map may not reflect disputed regions accurately.
-              Pointer positioning may not be precise due to some countries territorial
-              shapes. We recommend navigating to <Link
+              <strong>Notes:</strong> Map regions follow the MDD country distribution
+              rather than administrative boundaries: overseas territories and island
+              groups listed separately in MDD (e.g., French Guiana, the Azores, the Canary
+              Islands) are shown as their own regions, and disputed areas follow MDD's
+              assignment. Small islands are shown as circles. We recommend navigating to <Link
                 url="/country"
                 label="the explore country data page"
               /> for precise data.
@@ -119,7 +121,7 @@ const mapClasses = cntl`
               url="https://www.naturalearthdata.com/"
               label="Natural Earth"
               openInNewTab={true}
-            />
+            />, modified to match MDD country distribution and biogeographic boundaries.
           </div>
           <div class="mb-4 mx-auto">
             <CountryMap client:visible stats={countryStats} />

@@ -1,12 +1,14 @@
 "use client";
 import { useEffect, useMemo, useRef, useState } from "preact/hooks";
 import * as Plot from "@observablehq/plot";
-import { convertTopoToGeoJson } from "../../libs/country_utils";
+import {
+  convertTopoToGeoJson,
+  MDD_REGIONS_MAP_URL,
+} from "../../libs/country_utils";
 import { countryNamesToCodes } from "../../libs/species_map";
 
 const KNOWN_COLOR = "#117554";
 const PREDICTED_COLOR = "#FFEB00";
-const COUNTRY_MAP_URL = "/map/countries-50m.json";
 type ProjectionOption = Plot.PlotOptions["projection"];
 
 const mapClasses = "min-w-lg md:max-w-full mx-auto";
@@ -14,10 +16,9 @@ const mapClasses = "min-w-lg md:max-w-full mx-auto";
 let cachedWorldGeoJSON: WorldGeoJSON | null = null;
 
 interface GeoFeatureProperties {
-  ISO_A2?: string;
-  mdd_name?: string;
-  NAME?: string;
-  mdd_point?: boolean;
+  mdd_code?: string;
+  name?: string;
+  marker?: boolean;
   [key: string]: string | number | boolean | undefined;
 }
 
@@ -67,19 +68,9 @@ function SpeciesDistributionMap({
   const [containerWidth, setContainerWidth] = useState<number | null>(null);
   const [world, setWorld] = useState<WorldGeoJSON | null>(null);
 
-  const knownCountries = useMemo(
-    () => new Set(knownDistribution),
-    [knownDistribution],
-  );
-
   const knownCountryCodes = useMemo(
     () => countryNamesToCodes(knownDistribution),
     [knownDistribution],
-  );
-
-  const predictedCountries = useMemo(
-    () => new Set(predictedDistribution),
-    [predictedDistribution],
   );
 
   const predictedCountryCodes = useMemo(
@@ -101,29 +92,18 @@ function SpeciesDistributionMap({
     }
 
     for (const feature of world.features) {
-      const props = feature.properties;
-      const iso2 = props?.ISO_A2 as string | undefined;
-      const mddName = props?.mdd_name as string | undefined;
-      const name = props?.NAME as string | undefined;
+      const code = feature.properties?.mdd_code;
 
       let status: FeatureCacheEntry["status"] = null;
-      if (
-        (iso2 && knownCountryCodes.has(iso2)) ||
-        (mddName && knownCountries.has(mddName)) ||
-        (name && knownCountries.has(name))
-      ) {
+      if (code && knownCountryCodes.has(code)) {
         status = "known";
-      } else if (
-        (iso2 && predictedCountryCodes.has(iso2)) ||
-        (mddName && predictedCountries.has(mddName)) ||
-        (name && predictedCountries.has(name))
-      ) {
+      } else if (code && predictedCountryCodes.has(code)) {
         status = "predicted";
       }
 
       cache.set(feature, {
         status,
-        name: mddName ?? props?.NAME ?? "Unknown Country",
+        name: feature.properties?.name ?? "Unknown Country",
       });
       if (!isPointFeature(feature)) base.push(feature);
       if (status !== null) highlighted.push(feature);
@@ -136,9 +116,7 @@ function SpeciesDistributionMap({
     };
   }, [
     world,
-    knownCountries,
     knownCountryCodes,
-    predictedCountries,
     predictedCountryCodes,
   ]);
 
@@ -153,7 +131,7 @@ function SpeciesDistributionMap({
 
     async function loadWorldData() {
       try {
-        const response = await fetch(COUNTRY_MAP_URL);
+        const response = await fetch(MDD_REGIONS_MAP_URL);
         if (!response.ok)
           throw new Error(`Failed to fetch map: ${response.statusText}`);
         const topoData = await response.json();
