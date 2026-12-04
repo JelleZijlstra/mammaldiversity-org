@@ -12,18 +12,10 @@ jobs:
         with:
           node-version: "24.0"
       - uses: oven-sh/setup-bun@v2
-      - name: Setup Python
-        uses: actions/setup-python@v6
-        with:
-          python-version: "3.13"
-
       - name: Setup Rust
         uses: dtolnay/rust-toolchain@stable
         with:
           toolchain: stable
-
-      - name: Install mil-kit
-        run: pip install mil-kit
 
       - name: Install MDD CLI
         run: cargo install mdd_api
@@ -55,16 +47,11 @@ jobs:
           curl -L -o "$MIL_FILENAME" "$MIL_URL"
           tar -xzf "$MIL_FILENAME"
 
-          MDD_FILE=$(ls MDD/MDD_v*.csv)
-          MIL_DATE="${MIL_DIRNAME#mil-v}"
-          MIL_BASE_DATE=$(echo "$MIL_DATE" | sed 's/\.[0-9]*$//')
-
+          # Same parser as deploy.yml, so tests see the production fields
+          # (including hybrid labels).
+          MDD_FILE=$(find MDD -type f -name 'MDD_v*.csv' -print -quit)
           echo "MIL_DIRNAME=$MIL_DIRNAME" >> $GITHUB_ENV
-          mil-kit mdd \
-            --mil-file "$MIL_DIRNAME/metadata/mil-$MIL_BASE_DATE.xlsx" \
-            --mdd-file "$MDD_FILE" \
-            --mil-img-dir "$MIL_DIRNAME/images-540px-webp" \
-            --output mil
+          mdd mil -m "$MIL_FILENAME" -d "$MDD_FILE" -o mil.json
 
       - name: Copy MIL images to Astro assets
         working-directory: db/data

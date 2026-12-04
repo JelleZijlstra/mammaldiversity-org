@@ -8,8 +8,14 @@ const { countries, extendClass } = Astro.props;
 
 const countryList = splitCountryDistribution(countries ?? "");
 
+// MDD lists domesticated species' distribution as "Domesticated" rather
+// than countries, so there is no range to map.
+const isDomesticated = (countries ?? "").trim().toLowerCase() === "domesticated";
+
 const emptyDistribution =
   countryList.known.length === 0 && countryList.predicted.length === 0;
+
+const showMap = !emptyDistribution && !isDomesticated;
 
 const hasPredictedDistribution = countryList.predicted.length > 0;
 
@@ -44,7 +50,7 @@ const captionTextClasses = cntl`
   dark:text-spectra-100 
   text-xs 
   mb-4
-  ${emptyDistribution ? "hidden" : ""}
+  ${showMap ? "" : "hidden"}
 `;
 
 const emptyTextClasses = cntl`
@@ -70,7 +76,11 @@ const emptyTextClasses = cntl`
     Hover over the highlighted regions to see the country name.
   </h3>
   {
-    emptyDistribution ? (
+    isDomesticated ? (
+      <p class="mt-4 text-center text-base text-spectra-900 dark:text-spectra-100">
+        Domesticated
+      </p>
+    ) : emptyDistribution ? (
       <p class={emptyTextClasses}>No distribution data available.</p>
     ) : (
       <SpeciesDistributionMap
@@ -81,7 +91,7 @@ const emptyTextClasses = cntl`
     )
   }
   {
-    !emptyDistribution && (
+    showMap && (
       <p class="text-xs text-spectra-700 dark:text-spectra-300 mt-2">
         Map source:{" "}
         <Link

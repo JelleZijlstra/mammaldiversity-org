@@ -49,7 +49,7 @@ const description =
   `A ${taxon?.extinct ? "recently extinct " : ""}mammal species in the family ${taxon?.family}, order ${taxon?.taxonOrder}. ` +
   `Taxonomy, synonyms, distribution, and IUCN status from the ASM Mammal Diversity Database.`;
 
-const milMetadata = taxon ? getSpeciesMilImages(mddId) : [];
+const milMetadata = taxon ? getSpeciesMilImages(mddId, taxon.domestic == 1) : [];
 
 const common_name_class = cntl`
   text-xl 
@@ -81,7 +81,7 @@ const common_name_class = cntl`
         <div class="-mb-4">
           {
             milMetadata.length > 0 && (
-              <MilImages metadata={milMetadata} species={species} client:load />
+              <MilImages metadata={milMetadata} species={species} mddId={mddId} client:load />
             )
           }
           <SpeciesTaxonomy taxon={taxon} />
