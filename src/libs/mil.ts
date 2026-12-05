@@ -3,18 +3,44 @@
  * This library provides utility functions for fetching and filtering MIL images and metadata.
  */
 
-import { getLandscapeImages, getMilMetadataByMddId } from "../../db/mil";
-import type { MilMetadata } from "../../db/mil_model";
+import { getSpeciesDataByIds } from "../../db/mdd";
+import {
+  getLandscapeImages,
+  getMilMetadataByMddId,
+  getSpeciesPageMilMetadata,
+} from "../../db/mil";
+import type { HybridParent, MilMetadata } from "../../db/mil_model";
 
 /**
- * Retrieves MIL (Mammal Images Library) images for a specific species.
+ * Retrieves MIL (Mammal Images Library) images for a species page: the
+ * species' own images, then images of crosses it is a parent of.
+ *
+ * A "possible" hybrid on a domestic species only describes the breed's
+ * ancestry, so it is not labelled.
  *
  * @param mddId - The MDD ID of the species.
+ * @param isDomestic - Whether MDD lists the species as domestic.
  * @returns An array of MIL metadata for the species.
  */
-function getSpeciesMilImages(mddId: number): MilMetadata[] {
-  const milMetadata = getMilMetadataByMddId(mddId);
-  return milMetadata;
+function getSpeciesMilImages(mddId: number, isDomestic = false): MilMetadata[] {
+  return getSpeciesPageMilMetadata(mddId).map((image) => ({
+    ...image,
+    hybridStatus:
+      image.hybridStatus === "possible" && isDomestic ? null : image.hybridStatus,
+    hybridParents:
+      image.hybridStatus === "hybrid" ? getHybridParents(image.hybridParentIds) : [],
+  }));
+}
+
+/** Parent species of a cross, in the order MIL names them. */
+function getHybridParents(ids: number[]): HybridParent[] {
+  const species = getSpeciesDataByIds(ids);
+  return ids.flatMap((id) => {
+    const data = species.find((s) => s.mddId === id)?.speciesData;
+    return data
+      ? [{ id, genus: data.genus, specificEpithet: data.specificEpithet }]
+      : [];
+  });
 }
 
 /**

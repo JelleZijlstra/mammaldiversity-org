@@ -105,3 +105,56 @@ test("Italic text detection", () => {
   expect(isItalicText("Test _G. word_ have italic")).toBe(true);
   expect(isItalicText("not italic_")).toBe(false);
 });
+
+// Steps through a species page's MIL carousel, returning each image's badge
+// text ("" when the image has no badge).
+async function collectHybridBadges(page: import("@playwright/test").Page) {
+  // Clicks before the Preact island hydrates are lost.
+  await page.locator("astro-island:not([ssr]) .mil-images").waitFor();
+  const carousel = page.locator(".mil-images");
+  const counter = carousel.locator("span", { hasText: /^\d+ \/ \d+$/ });
+  const total = Number((await counter.innerText()).split("/")[1].trim());
+  const badges: string[] = [];
+  for (let i = 1; i <= total; i++) {
+    await expect(counter).toHaveText(`${i} / ${total}`);
+    const badge = carousel.locator("[data-hybrid-badge]");
+    badges.push((await badge.count()) > 0 ? await badge.innerText() : "");
+    if (i < total) await carousel.getByLabel("Next image").click();
+  }
+  return badges;
+}
+
+test("species page labels a cross hybrid and links the other parent", async ({ page }) => {
+  await page.goto("/taxon/1005936"); // Ursus maritimus
+  const badges = await collectHybridBadges(page);
+  // Crosses come after the species' own images.
+  expect(badges.at(-1)).toBe("Hybrid");
+  expect(badges.slice(0, -1).every((b) => b === "")).toBe(true);
+
+  const carousel = page.locator(".mil-images");
+  await expect(carousel).toContainText("Hybrid:");
+  await expect(carousel).toContainText("Includes 1 hybrid image.");
+  await expect(carousel.locator('a[href="/taxon/1005935"]')).toHaveText("Ursus arctos");
+  await expect(carousel.locator('a[href="/taxon/1005936"]')).toHaveCount(0);
+});
+
+test("species page labels a possible hybrid", async ({ page }) => {
+  await page.goto("/taxon/1005824"); // Martes zibellina
+  const badges = await collectHybridBadges(page);
+  expect(badges.filter((b) => b === "Possible hybrid").length).toBe(4);
+});
+
+test("domestic breed ancestry is not labelled", async ({ page }) => {
+  await page.goto("/taxon/1006267"); // Bos taurus
+  const badges = await collectHybridBadges(page);
+  expect(badges.every((b) => b === "")).toBe(true);
+});
+
+test("domesticated species show text instead of a distribution map", async ({ page }) => {
+  await page.goto("/taxon/1005985");
+  await expect(
+    page.locator("p", { hasText: /^\s*Domesticated\s*$/ }).last(),
+  ).toBeVisible();
+  await expect(page.getByText("Map source")).toHaveCount(0);
+  await expect(page.locator(".maplibregl-map, .leaflet-container")).toHaveCount(0);
+});
