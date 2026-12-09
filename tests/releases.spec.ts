@@ -406,6 +406,24 @@ test("aggregated taxonomy changes page renders release metadata", async ({
   expect(aggregatedNameCells.every((text) => !text.includes("_"))).toBe(true);
 });
 
+for (const path of ["/", "/about/"]) {
+  test(`dataset citation on ${path} uses the current release DOI and year`, async ({
+    page,
+  }) => {
+    const releaseYear = new Date(getMetadata().releaseDate).getUTCFullYear();
+    const doi = getZenodoReleaseLink(currentVersion)!;
+    await page.goto(path);
+
+    const citation = page
+      .locator("p")
+      .filter({ hasText: `Mammal Diversity Database (Version ${currentVersion})` });
+    await expect(citation).toContainText(
+      `Mammal Diversity Database. (${releaseYear}).`,
+    );
+    await expect(citation.getByRole("link")).toHaveAttribute("href", doi);
+  });
+}
+
 test("homepage links to releases and renders the change chart", async ({
   page,
 }) => {

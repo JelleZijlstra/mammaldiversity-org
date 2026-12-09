@@ -7,7 +7,7 @@ interface ZenodoRecord {
 
   year: number;
   title: string;
-  doi: string;
+  doi?: string;
 }
 
 const { authors, year, title, doi } = Astro.props as ZenodoRecord;
@@ -15,6 +15,6 @@ const { authors, year, title, doi } = Astro.props as ZenodoRecord;
 
 <Container>
   <p>
-    {authors.join(", ")}. ({year}). {title}. Zenodo. <Link url={doi} />
+    {authors.join(", ")}. ({year}). {title}. Zenodo. {doi && <Link url={doi} />}
   </p>
 </Container>
