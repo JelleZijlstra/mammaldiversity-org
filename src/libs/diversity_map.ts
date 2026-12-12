@@ -1,10 +1,29 @@
+/**
+ * Utilities for constructing country-level mammal diversity statistics used by
+ * multiple visualization components (e.g. choropleth maps, Google GeoChart, tables).
+ *
+ * Data source pipeline:
+ *   db/data/country_stats.json  ->  getCountryData()  -> aggregation helpers here
+ *
+ * Lookup strategy:
+ *   By MDD region code — matched against the `mdd_code` property in map features.
+ */
+
 import { getCountryData } from "../../db/country_stats";
 import { getUnitedStatesData } from "../../db/united_states";
 
-/** Living species counts keyed by the map feature's `mdd_code`. */
+/**
+ * Map of a country identifier to number of living species recorded.
+ * The key is an MDD region code (e.g. "US", "FR").
+ */
 export type CountryDiversityStats = Record<string, number>;
 
-/** A zero count links to an extinct-only list. A missing key means no country page. */
+/**
+ * Build a map keyed by MDD region code to total living species count.
+ * A zero count keeps the link to a region with only extinct species.
+ *
+ * @returns {CountryDiversityStats} A map where keys are MDD region codes and values are the total number of living species.
+ */
 function buildCountryDiversityStats(): CountryDiversityStats {
   const data = getCountryData();
   const countryDiversityMap: CountryDiversityStats = {};
