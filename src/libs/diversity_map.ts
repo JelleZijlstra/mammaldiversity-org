@@ -6,7 +6,7 @@
  *   db/data/country_stats.json  ->  getCountryData()  -> aggregation helpers here
  *
  * Lookup strategy:
- *   By ISO 3166-1 alpha-2 code — matched against the `ISO_A2` property in map features.
+ *   By MDD region code — matched against the `mdd_code` property in map features.
  */
 
 import { getCountryData } from "../../db/country_stats";
@@ -14,15 +14,15 @@ import { getUnitedStatesData } from "../../db/united_states";
 
 /**
  * Map of a country identifier to number of living species recorded.
- * The key is an ISO 3166-1 alpha-2 code (e.g. "US", "FR").
+ * The key is an MDD region code (e.g. "US", "FR").
  */
 export type CountryDiversityStats = Record<string, number>;
 
 /**
- * Build a map keyed by ISO 3166-1 alpha-2 country code to total living species count.
- * Countries with zero living species are omitted to keep downstream legends / scales cleaner.
+ * Build a map keyed by MDD region code to total living species count.
+ * A zero count keeps the link to a region with only extinct species.
  *
- * @returns {CountryDiversityStats} A map where keys are ISO alpha-2 country codes and values are the total number of living species.
+ * @returns {CountryDiversityStats} A map where keys are MDD region codes and values are the total number of living species.
  */
 function buildCountryDiversityStats(): CountryDiversityStats {
   const data = getCountryData();
@@ -30,9 +30,8 @@ function buildCountryDiversityStats(): CountryDiversityStats {
 
   for (const countryCode in data) {
     const country = data[countryCode];
-    const totalSpecies = country.totalLivingSpecies;
-    if (totalSpecies > 0) {
-      countryDiversityMap[countryCode] = totalSpecies;
+    if (country.totalLivingSpecies > 0 || country.totalExtinctSpecies > 0) {
+      countryDiversityMap[countryCode] = country.totalLivingSpecies;
     }
   }
 

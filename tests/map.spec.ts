@@ -158,3 +158,45 @@ test("every MDD region name resolves to a drawable map region", () => {
     new Set(["GF", "GB"]),
   );
 });
+
+test("outlying territories have distinct codes and drawable features", () => {
+  const regions = [
+    ["Ashmore and Cartier Islands", "ACI"],
+    ["Baker Island", "UM-81"],
+    ["Chagos Archipelago", "IO"],
+    ["Clipperton Island", "CP"],
+    ["Coral Sea Islands", "CSI"],
+    ["Heard Island and McDonald Islands", "HM"],
+    ["Howland Island", "UM-84"],
+    ["Jan Mayen", "NO-22"],
+    ["Jarvis Island", "UM-86"],
+    ["Johnston Atoll", "UM-67"],
+    ["Kingman Reef", "UM-89"],
+    ["Midway Atoll", "UM-71"],
+    ["Navassa Island", "UM-76"],
+    ["Palmyra Atoll", "UM-95"],
+    ["Saint Pierre and Miquelon", "PM"],
+    ["Svalbard", "NO-21"],
+    ["Tristan da Cunha", "TA"],
+    ["Wake Island", "UM-79"],
+  ] as const;
+  const geoData = loadRegions();
+  const registry = JSON.parse(
+    readFileSync(join(process.cwd(), "db/data/country_region_code.json"), "utf8"),
+  );
+  for (const [name, code] of regions) {
+    expect(countryNameToCode(name)).toBe(code);
+    expect(registry.regionToCode[name]).toBe(code);
+    expect(registry.codeToRegion[code]).toBe(name);
+    expect(geoData.features.some((feature) =>
+      feature.properties?.mdd_code === code && feature.properties?.name === name
+    ), name).toBe(true);
+  }
+  expect(countryNameToCode("British Indian Ocean Territory")).toBe("IO");
+  for (const code of ["NO-21", "NO-22", "ACI", "HM", "IO", "PM"]) {
+    expect(polygonFor(geoData, code), code).toBeDefined();
+  }
+  expect(countryNamesToCodes(["Saint Helena", "Ascension", "Tristan da Cunha"])).toEqual(
+    new Set(["SH", "AC", "TA"]),
+  );
+});

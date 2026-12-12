@@ -19,6 +19,8 @@ const CODE_REGION_OVERRIDES: Record<string, string> = {
   EC: "Ecuador",
   "EC-GAL": "Galápagos Islands",
   IN: "India",
+  IO: "Chagos Archipelago",
+  SH: "Saint Helena",
   "IN-ANI": "Andaman and Nicobar Islands",
 };
 
@@ -45,6 +47,14 @@ function normalizeRegionCodes(regionCodes: CountryRegionCode): CountryRegionCode
     regionToCode: { ...regionCodes.regionToCode, ...REGION_CODE_OVERRIDES },
     codeToRegion: { ...regionCodes.codeToRegion, ...CODE_REGION_OVERRIDES },
   };
+  // Fill gaps in the CLI registry without overriding existing aliases.
+  const { regions } = readJson<{ regions: Record<string, { name: string }> }>(
+    join(DATA_DIR, "mdd_map_regions.json"),
+  );
+  for (const [code, { name }] of Object.entries(regions)) {
+    normalized.regionToCode[name] ??= code;
+    normalized.codeToRegion[code] ??= name;
+  }
   return normalized;
 }
 

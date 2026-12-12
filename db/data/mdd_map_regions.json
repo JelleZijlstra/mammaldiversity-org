@@ -11,8 +11,6 @@
     "'marker' [lon, lat] adds a point so small islands stay visible; regions without polygons are drawn as markers only."
   ],
   "unassigned": {
-    "IOT": "British Indian Ocean Territory: no MDD region",
-    "SPM": "St. Pierre and Miquelon: no MDD region",
     "MAF": "St-Martin (French half of the island): MDD lists Sint Maarten only",
     "AND": "Andorra: no MDD region",
     "KAS": "Siachen Glacier: disputed between India and Pakistan"
@@ -32,6 +30,16 @@
       "marker": [
         -14.36,
         -7.95
+      ]
+    },
+    "ACI": {
+      "name": "Ashmore and Cartier Islands",
+      "ne": [
+        "ATC"
+      ],
+      "marker": [
+        123.58,
+        -12.43
       ]
     },
     "AE": {
@@ -116,9 +124,7 @@
     "AU": {
       "name": "Australia",
       "ne": [
-        "ATC",
-        "AUS",
-        "HMD"
+        "AUS"
       ]
     },
     "AW": {
@@ -395,10 +401,24 @@
         -12.16
       ]
     },
+    "CP": {
+      "name": "Clipperton Island",
+      "marker": [
+        -109.22,
+        10.3
+      ]
+    },
     "CR": {
       "name": "Costa Rica",
       "ne": [
         "CRI"
+      ]
+    },
+    "CSI": {
+      "name": "Coral Sea Islands",
+      "marker": [
+        149.98,
+        -16.29
       ]
     },
     "CU": {
@@ -712,6 +732,16 @@
         "GUY"
       ]
     },
+    "HM": {
+      "name": "Heard Island and McDonald Islands",
+      "ne": [
+        "HMD"
+      ],
+      "marker": [
+        73.54,
+        -53.08
+      ]
+    },
     "HN": {
       "name": "Honduras",
       "ne": [
@@ -774,6 +804,16 @@
       "marker": [
         92.75,
         11.7
+      ]
+    },
+    "IO": {
+      "name": "Chagos Archipelago",
+      "ne": [
+        "IOT"
+      ],
+      "marker": [
+        72.42,
+        -7.32
       ]
     },
     "IQ": {
@@ -1184,9 +1224,23 @@
     "NO": {
       "name": "Norway",
       "ne": [
-        "NJM",
-        "NOR",
+        "NOR"
+      ]
+    },
+    "NO-21": {
+      "name": "Svalbard",
+      "ne": [
         "NSV"
+      ]
+    },
+    "NO-22": {
+      "name": "Jan Mayen",
+      "ne": [
+        "NJM"
+      ],
+      "marker": [
+        -8.54,
+        71.01
       ]
     },
     "NP": {
@@ -1288,6 +1342,16 @@
       "name": "Poland",
       "ne": [
         "POL"
+      ]
+    },
+    "PM": {
+      "name": "Saint Pierre and Miquelon",
+      "ne": [
+        "SPM"
+      ],
+      "marker": [
+        -56.32,
+        46.95
       ]
     },
     "PN": {
@@ -1543,6 +1607,13 @@
         "SWZ"
       ]
     },
+    "TA": {
+      "name": "Tristan da Cunha",
+      "marker": [
+        -12.28,
+        -37.11
+      ]
+    },
     "TC": {
       "name": "Turks and Caicos Islands",
       "ne": [
@@ -1676,6 +1747,69 @@
       "name": "Uganda",
       "ne": [
         "UGA"
+      ]
+    },
+    "UM-67": {
+      "name": "Johnston Atoll",
+      "marker": [
+        -169.52,
+        16.73
+      ]
+    },
+    "UM-71": {
+      "name": "Midway Atoll",
+      "marker": [
+        -177.37,
+        28.21
+      ]
+    },
+    "UM-76": {
+      "name": "Navassa Island",
+      "marker": [
+        -75.02,
+        18.4
+      ]
+    },
+    "UM-79": {
+      "name": "Wake Island",
+      "marker": [
+        166.62,
+        19.29
+      ]
+    },
+    "UM-81": {
+      "name": "Baker Island",
+      "marker": [
+        -176.48,
+        0.19
+      ]
+    },
+    "UM-84": {
+      "name": "Howland Island",
+      "marker": [
+        -176.62,
+        0.81
+      ]
+    },
+    "UM-86": {
+      "name": "Jarvis Island",
+      "marker": [
+        -160.01,
+        -0.37
+      ]
+    },
+    "UM-89": {
+      "name": "Kingman Reef",
+      "marker": [
+        -162.4,
+        6.4
+      ]
+    },
+    "UM-95": {
+      "name": "Palmyra Atoll",
+      "marker": [
+        -162.08,
+        5.88
       ]
     },
     "US": {
