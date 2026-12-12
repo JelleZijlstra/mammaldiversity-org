@@ -175,11 +175,17 @@ The build process consists of the following steps:
     - Runs the `postbuild` script automatically, which executes `pagefind --site dist` to create a search index for the generated site.
 6. **Deployment**: Once the build is complete, the contents of the `dist/` directory are deployed to GitHub Pages.
 
-### ISO 3166-1 alpha-2 Country Codes
+### Country and region codes
 
-The code is implemented in Rust and made available to the TypeScript as json files in: `db/data/country_region_code.json`. The code implementation is in the [mdd_api](https://github.com/mammaldiversity/mdd_app/blob/main/mdd_api/src/helper/country_code.rs). This approach allows us to maintain a single source for the web, API, CLI, and GUI applications.
+The [MDD API](https://github.com/mammaldiversity/mdd_api/blob/main/src/helper/country_code.rs)
+exports name and code mappings to `db/data/country_region_code.json`. The website
+matches these codes to [map regions](db/data/mdd_map_regions.json). Use the full
+region code for lookups and URLs. Most codes are ISO 3166-1 alpha-2 codes.
 
->Note: This list is temporary. We will eventually update it as the country distribution data is standardized in the MDD.
+Country statistics and pages come from species distributions in each release.
+Registering a region on the map alone does not create a country page.
+
+#### ISO 3166-1 alpha-2 codes
 
 | Code | Country Name |
 |------|-------------------------------|

@@ -1,38 +1,18 @@
-/**
- * Utilities for constructing country-level mammal diversity statistics used by
- * multiple visualization components (e.g. choropleth maps, Google GeoChart, tables).
- *
- * Data source pipeline:
- *   db/data/country_stats.json  ->  getCountryData()  -> aggregation helpers here
- *
- * Lookup strategy:
- *   By ISO 3166-1 alpha-2 code — matched against the `ISO_A2` property in map features.
- */
-
 import { getCountryData } from "../../db/country_stats";
 import { getUnitedStatesData } from "../../db/united_states";
 
-/**
- * Map of a country identifier to number of living species recorded.
- * The key is an ISO 3166-1 alpha-2 code (e.g. "US", "FR").
- */
+/** Living species counts keyed by the map feature's `mdd_code`. */
 export type CountryDiversityStats = Record<string, number>;
 
-/**
- * Build a map keyed by ISO 3166-1 alpha-2 country code to total living species count.
- * Countries with zero living species are omitted to keep downstream legends / scales cleaner.
- *
- * @returns {CountryDiversityStats} A map where keys are ISO alpha-2 country codes and values are the total number of living species.
- */
+/** A zero count links to an extinct-only list. A missing key means no country page. */
 function buildCountryDiversityStats(): CountryDiversityStats {
   const data = getCountryData();
   const countryDiversityMap: CountryDiversityStats = {};
 
   for (const countryCode in data) {
     const country = data[countryCode];
-    const totalSpecies = country.totalLivingSpecies;
-    if (totalSpecies > 0) {
-      countryDiversityMap[countryCode] = totalSpecies;
+    if (country.totalLivingSpecies > 0 || country.totalExtinctSpecies > 0) {
+      countryDiversityMap[countryCode] = country.totalLivingSpecies;
     }
   }
 

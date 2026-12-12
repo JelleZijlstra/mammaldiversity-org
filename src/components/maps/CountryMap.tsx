@@ -177,13 +177,15 @@ export default function CountryMap({
           },
 
           href: (d: Feature) => {
-            const { code } = featureCache.get(d) ?? {};
-            return code ? `/country/${code}` : undefined;
+            const { code, count } = featureCache.get(d) ?? {};
+            return code && count !== undefined ? `/country/${code}` : undefined;
           },
           ariaLabel: (d: Feature) => {
             const countryName =
               d.properties?.name ?? "Unknown";
-            return `View species for ${countryName}`;
+            return featureCache.get(d)?.count === undefined
+              ? `${countryName}: No data`
+              : `View species for ${countryName}`;
           },
         }),
       ],
