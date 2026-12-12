@@ -50,9 +50,11 @@ function splitCountryDistribution(
     return { known: [], predicted: [] };
   }
 
+  const confirmedCodes = countryNamesToCodes(known);
   const predicted = countryList
     .filter((country) => country.endsWith("?"))
-    .map((country) => country.replace(/\?+$/, "").trim());
+    .map((country) => country.replace(/\?+$/, "").trim())
+    .filter((name) => !confirmedCodes.has(countryNameToCode(name) ?? name));
 
   return { known, predicted };
 }

@@ -175,11 +175,13 @@ The build process consists of the following steps:
     - Runs the `postbuild` script automatically, which executes `pagefind --site dist` to create a search index for the generated site.
 6. **Deployment**: Once the build is complete, the contents of the `dist/` directory are deployed to GitHub Pages.
 
+### Country and region codes
+
+The [MDD registry](db/data/country_region_code.json) maps accepted names to codes in `regionToCode` and provides one display name per code in `codeToRegion`. It includes ISO 3166-1 codes and separate MDD distribution units. Use the registry for lookups, since an ISO code can cover multiple MDD units.
+
+The [Rust CLI](https://github.com/mammaldiversity/mdd_api/blob/main/src/helper/country_code.rs) generates the registry. Run `bun run normalize-region-data` after importing a release. To add a mapped unit, update [the map definitions](db/data/mdd_map_regions.json) and run `bun run build-mdd-map`. Commit the generated names and map with the definitions.
+
 ### ISO 3166-1 alpha-2 Country Codes
-
-The code is implemented in Rust and made available to the TypeScript as json files in: `db/data/country_region_code.json`. The code implementation is in the [mdd_api](https://github.com/mammaldiversity/mdd_app/blob/main/mdd_api/src/helper/country_code.rs). This approach allows us to maintain a single source for the web, API, CLI, and GUI applications.
-
->Note: This list is temporary. We will eventually update it as the country distribution data is standardized in the MDD.
 
 | Code | Country Name |
 |------|-------------------------------|
@@ -433,82 +435,6 @@ The code is implemented in Rust and made available to the TypeScript as json fil
 | ZM | Zambia |
 | ZW | Zimbabwe |
 
-### Non-standard Country Names (MDD Data)
-
-| Code | Country Name |
-|------|-------------------------------|
-| IN | Andaman and Nicobar Islands |
-| IN | Andaman Islands |
-| IR | Iran |
-| PT | Azores |
-| PT | Madeira |
-| EC | Galápagos Islands |
-| FK | Falkland Islands |
-| TF | French Southern and Antarctic Lands |
-| CV | Cape Verde |
-| CI | Cote d'Ivoire |
-| CI | Côte d'Ivoire |
-| ST | São Tomé and Príncipe |
-| ST | São Tomé & Príncipe |
-| SX | Sint Maarten |
-| MP | Northern Marianas |
-| AG | Antigua & Barbuda |
-| BO | Bolivia |
-| BA | Bosnia & Herzegovina |
-| VG | British Virgin Islands |
-| BN | Brunei |
-| CZ | Czech Republic |
-| CD | Democratic Republic of the Congo |
-| TL | East Timor |
-| XK | Kosovo |
-| LA | Laos |
-| FM | Micronesia |
-| MD | Moldova |
-| KP | North Korea |
-| PS | Palestine |
-| CG | Republic of the Congo |
-| RU | Russia |
-| SH | Saint Helena |
-| KN | Saint Kitts & Nevis |
-| MF | Saint Martin |
-| VC | Saint Vincent & the Grenadines |
-| KR | South Korea |
-| SY | Syria |
-| TW | Taiwan |
-| TZ | Tanzania |
-| TT | Trinidad & Tobago |
-| TC | Turks & Caicos Islands |
-| US | United States |
-| VI | United States Virgin Islands |
-| VE | Venezuela |
-| VN | Vietnam |
-| FO | Faroe |
-| AC | Ascension |
-| RE | Reunion |
-| GS | South Georgia & the South Sandwich Islands |
-| WF | Wallis & Futuna |
-
-### Known Region Names (Non-country Regions)
-
-| Code | Region Name |
-|------|-------------------------------|
-| ALS | Alaska |
-| AND | Andaman Islands |
-| AZO | Azores |
-| BON | Bonaire |
-| CNY | Canary Islands |
-| COC | Cocos Islands |
-| GAL | Galapagos |
-| KER | Kerguelen Islands |
-| MAD | Madeira |
-| NIC | Nicobar Islands |
-| PEI | Prince Edward Islands |
-| REU | Reunion |
-| SAB | Saba |
-| STE | Sint Eustatius |
-| SGS | South Georgia & the South Sandwich Islands |
-| WAF | Wallis & Futuna |
-
 ### US State Names
 
 | State Name |
@@ -521,9 +447,10 @@ The code is implemented in Rust and made available to the TypeScript as json fil
 | Colorado |
 | Connecticut |
 | Delaware |
+| District of Columbia |
 | Florida |
 | Georgia |
-| Hawai'i |
+| Hawaii |
 | Idaho |
 | Illinois |
 | Indiana |
