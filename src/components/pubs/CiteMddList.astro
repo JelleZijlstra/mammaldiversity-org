@@ -4,6 +4,7 @@ import SpeciesCitation from "./SpeciesCitation.astro";
 import Journal from "./Journal.astro";
 import Link from "../Link.astro";
 import { getMetadata } from "../../../db/mdd";
+import { getZenodoReleaseLink } from "../../../db/release_notes";
 import {
   cleanVersion,
   getCurrentYear,
@@ -14,12 +15,11 @@ const meta = getMetadata();
 const currentVersion = cleanVersion(meta.version);
 const currentYear = getCurrentYear();
 const currentDate = getCurrentDate();
+const releaseYear = new Date(meta.releaseDate).getUTCFullYear();
 const rawDoi = meta.doi;
-const doi = rawDoi
-  ? rawDoi.startsWith("http")
-    ? rawDoi
-    : `https://doi.org/${rawDoi}`
-  : "https://doi.org/10.5281/zenodo.17033774";
+const doi =
+  getZenodoReleaseLink(currentVersion) ??
+  (rawDoi && (rawDoi.startsWith("http") ? rawDoi : `https://doi.org/${rawDoi}`));
 ---
 
 <div class="space-y-8">
@@ -39,7 +39,7 @@ const doi = rawDoi
     >
       <Zenodo
         authors={["Mammal Diversity Database"]}
-        year={currentYear}
+        year={releaseYear}
         title={`Mammal Diversity Database (Version ${currentVersion}) [Data set]`}
         doi={doi}
       />
