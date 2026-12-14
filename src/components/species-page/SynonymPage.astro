@@ -3,6 +3,7 @@ import {
   createAuthorityCitation,
   createStructuredTypeLocality,
   createSynonymName,
+  formatValidityStatus,
   shouldSeparateSynonymAuthorityWithColon,
 } from "../../libs/taxon";
 import PageDivider from "../PageDivider.astro";
@@ -139,7 +140,7 @@ const synonymTitleClasses = cntl`
     <div id="modal-content" class="max-h-96 overflow-y-auto pt-2">
       <TaxonData label="Family" content={family} isSynonym />
       <TaxonData label="Root name" content={rootName} isSynonym isItalic />
-      <TaxonData label="Validity status" content={validityStatus} isSynonym />
+      <TaxonData label="Validity status" content={formatValidityStatus(validityStatus)} isSynonym />
       <TaxonData
         label="Nomenclatural status"
         content={nomenclaturalStatus}
