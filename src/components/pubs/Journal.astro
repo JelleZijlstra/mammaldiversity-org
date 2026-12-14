@@ -24,8 +24,8 @@ const { authors, year, title, journal, volume, pages, doi } =
           ", and " +
           authors[authors.length - 1]
         : authors[0]
-    }. ({year}). {title}{title.endsWith("?") ? "" : "."}
-    <em>{journal}</em>
+    }. ({year}). {title}{title.endsWith("?") ? "" : "."}{" "}
+    <em>{journal}</em>{" "}
     {volume}{pages && `: ${pages}`}.{" "}
     <Link url={doi} />
   </p>

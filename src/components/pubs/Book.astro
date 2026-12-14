@@ -21,8 +21,8 @@ const { authors, year, title, publisher, doi } = Astro.props as JournalProps;
           ", and " +
           authors[authors.length - 1]
         : authors[0]
-    }. ({year}). {title}{title.endsWith("?") ? "" : "."}
-    {publisher}.
+    }. ({year}). {title}{title.endsWith("?") ? "" : "."}{" "}
+    {publisher}.{" "}
     {doi && <Link label={doi} url={doi} />}
   </p>
   <slot />
