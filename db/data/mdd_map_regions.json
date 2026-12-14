@@ -8,10 +8,10 @@
   "notes": [
     "Keys are MDD region codes (country_region_code.json). 'ne' lists Natural Earth GU_A3 units merged into the region.",
     "'clip' moves polygon parts whose bounding-box centre falls in bbox [west, south, east, north] out of the 'from' region.",
+    "'split' transfers the ring segment between two existing vertices of a Natural Earth unit, closing both polygons along the new border.",
     "'marker' [lon, lat] adds a point so small islands stay visible; regions without polygons are drawn as markers only."
   ],
   "unassigned": {
-    "MAF": "St-Martin (French half of the island): MDD lists Sint Maarten only",
     "AND": "Andorra: no MDD region",
     "KAS": "Siachen Glacier: disputed between India and Pakistan"
   },
@@ -544,6 +544,18 @@
         "EGY"
       ]
     },
+    "EH": {
+      "name": "Western Sahara",
+      "ne": [
+        "SAH"
+      ],
+      "split": {
+        "from": "MAR",
+        "start": [-8.68335, 27.656445],
+        "end": [-13.175977, 27.655713],
+        "note": "Include the coast west of the berm in Western Sahara."
+      }
+    },
     "ER": {
       "name": "Eritrea",
       "ne": [
@@ -1019,8 +1031,7 @@
     "MA": {
       "name": "Morocco",
       "ne": [
-        "MAR",
-        "SAH"
+        "MAR"
       ]
     },
     "MAD": {
@@ -1043,6 +1054,16 @@
       "name": "Montenegro",
       "ne": [
         "MNE"
+      ]
+    },
+    "MF": {
+      "name": "Saint Martin",
+      "ne": [
+        "MAF"
+      ],
+      "marker": [
+        -63.06,
+        18.08
       ]
     },
     "MG": {

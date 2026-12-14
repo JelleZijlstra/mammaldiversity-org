@@ -50,7 +50,6 @@ export const stateNameToCode: Record<string, string> = {
   "West Virginia": "WV",
   Wisconsin: "WI",
   Wyoming: "WY",
-  "Puerto Rico": "PR",
 };
 
 export function getStateCode(state: string): string {

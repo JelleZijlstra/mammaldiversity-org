@@ -62,15 +62,15 @@ test("older CLI data gains island codes without creating empty country pages", (
   copyFileSync(join(__dirname, "../db/data/mdd_map_regions.json"), join(data, "mdd_map_regions.json"));
   const write = (file: string, value: unknown) => writeFileSync(join(data, file), JSON.stringify(value));
   write("country_region_code.json", {
-    regionToCode: { "British Indian Ocean Territory": "IO" },
-    codeToRegion: { IO: "British Indian Ocean Territory" },
+    regionToCode: { "British Indian Ocean Territory": "IO", "Galápagos Islands": "EC", Reunion: "REU" },
+    codeToRegion: { IO: "British Indian Ocean Territory", EC: "Galápagos Islands", REU: "Reunion" },
   });
   write("country_stats.json", { domesticated: [], widespread: [] });
   write("mdd.json", {
     data: [{
       mddId: 123,
       speciesData: {
-        countryDistribution: "Navassa Island|Svalbard?|Chagos Archipelago",
+        countryDistribution: "Navassa Island|Svalbard?|Chagos Archipelago|British Indian Ocean Territory?|Navassa Island?",
         extinct: 1, taxonOrder: "Example", family: "Example", genus: "Example",
       },
     }],
@@ -83,6 +83,11 @@ test("older CLI data gains island codes without creating empty country pages", (
   expect(stats.countryData["UM-76"].totalExtinctSpecies).toBe(1);
   expect(stats.countryData["NO-21"].speciesList).toEqual(["123?"]);
   const registry: CountryRegionCode = JSON.parse(readFileSync(join(data, "country_region_code.json"), "utf8"));
+  expect(stats.countryData.IO.speciesList).toEqual(["123"]);
+  expect(registry.regionToCode["Galápagos Islands"]).toBe("EC-GAL");
+  expect(registry.codeToRegion.EC).toBe("Ecuador");
+  expect(registry.regionToCode.Reunion).toBe("RE");
+  expect(registry.codeToRegion.REU).toBeUndefined();
   expect(registry.regionToCode["Wake Island"]).toBe("UM-79");
   expect(registry.codeToRegion["UM-79"]).toBe("Wake Island");
 });

@@ -2,27 +2,13 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 import type { CountryData, CountryMDDStats, CountryRegionCode } from "../db/country_stats_model";
+import { normalizeRegionCodes } from "./region-codes";
 import type { MddData, Taxonomy } from "../db/mdd_model";
 
 const DATA_DIR = join(process.cwd(), "db", "data");
 const COUNTRY_STATS_PATH = join(DATA_DIR, "country_stats.json");
 const COUNTRY_REGION_CODE_PATH = join(DATA_DIR, "country_region_code.json");
 const MDD_PATH = join(DATA_DIR, "mdd.json");
-
-const REGION_CODE_OVERRIDES: Record<string, string> = {
-  "Andaman and Nicobar Islands": "IN-ANI",
-  Galapagos: "EC-GAL",
-  "Galápagos Islands": "EC-GAL",
-};
-
-const CODE_REGION_OVERRIDES: Record<string, string> = {
-  EC: "Ecuador",
-  "EC-GAL": "Galápagos Islands",
-  IN: "India",
-  IO: "Chagos Archipelago",
-  SH: "Saint Helena",
-  "IN-ANI": "Andaman and Nicobar Islands",
-};
 
 interface MutableCountryData {
   name: string;
@@ -40,22 +26,6 @@ function readJson<T>(path: string): T {
 
 function writeJson(path: string, data: unknown): void {
   writeFileSync(path, `${JSON.stringify(data)}\n`);
-}
-
-function normalizeRegionCodes(regionCodes: CountryRegionCode): CountryRegionCode {
-  const normalized: CountryRegionCode = {
-    regionToCode: { ...regionCodes.regionToCode, ...REGION_CODE_OVERRIDES },
-    codeToRegion: { ...regionCodes.codeToRegion, ...CODE_REGION_OVERRIDES },
-  };
-  // Fill gaps in the CLI registry without overriding existing aliases.
-  const { regions } = readJson<{ regions: Record<string, { name: string }> }>(
-    join(DATA_DIR, "mdd_map_regions.json"),
-  );
-  for (const [code, { name }] of Object.entries(regions)) {
-    normalized.regionToCode[name] ??= code;
-    normalized.codeToRegion[code] ??= name;
-  }
-  return normalized;
 }
 
 function parseCountryDistribution(distribution: string): Array<{ name: string; predicted: boolean }> {
@@ -130,12 +100,16 @@ function regenerateCountryStats(
     const species = record.speciesData;
     const speciesId = String(record.mddId);
 
+    const distribution = new Map<string, boolean>();
     for (const { name, predicted } of parseCountryDistribution(species.countryDistribution || "")) {
       const code = regionCodes.regionToCode[name];
       if (!code) {
         throw new Error(`No country code for region "${name}" in species ${speciesId}`);
       }
 
+      distribution.set(code, predicted && (distribution.get(code) ?? true));
+    }
+    for (const [code, predicted] of distribution) {
       countryData[code] ??= createCountryData(regionCodes.codeToRegion[code] ?? code);
       addSpecies(countryData[code], speciesId, species, predicted);
     }
@@ -154,7 +128,10 @@ function regenerateCountryStats(
   };
 }
 
-const regionCodes = normalizeRegionCodes(readJson<CountryRegionCode>(COUNTRY_REGION_CODE_PATH));
+const { regions } = readJson<{ regions: Record<string, { name: string }> }>(
+  join(DATA_DIR, "mdd_map_regions.json"),
+);
+const regionCodes = normalizeRegionCodes(readJson<CountryRegionCode>(COUNTRY_REGION_CODE_PATH), regions);
 const existingStats = readJson<CountryMDDStats>(COUNTRY_STATS_PATH);
 const mdd = readJson<MddData>(MDD_PATH);
 

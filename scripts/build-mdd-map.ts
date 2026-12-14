@@ -14,6 +14,8 @@
  *
  * Usage: bun run build-mdd-map  (set NE_MAP_UNITS=/path/to/file.geojson to skip the download)
  */
+import type { CountryRegionCode } from "../db/country_stats_model";
+import { normalizeRegionCodes } from "./region-codes";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -27,6 +29,7 @@ interface RegionDefinition {
   name: string;
   ne?: string[];
   clip?: { from: string; bbox: Bbox };
+  split?: { from: string; start: Position; end: Position };
   marker?: [number, number];
 }
 
@@ -48,13 +51,6 @@ const TOPO_OUT = join(OUT_DIR, "mdd-regions.topo.json");
 const NAMES_DIR = join(ROOT, "src", "data");
 const NAMES_OUT = join(NAMES_DIR, "mdd-regions.names.json");
 const SIMPLIFY = "30%";
-
-// Same overrides as scripts/normalize-region-data.ts.
-const REGION_CODE_OVERRIDES: Record<string, string> = {
-  "Andaman and Nicobar Islands": "IN-ANI",
-  Galapagos: "EC-GAL",
-  "Galápagos Islands": "EC-GAL",
-};
 
 const readJson = <T>(path: string): T => JSON.parse(readFileSync(path, "utf8")) as T;
 
@@ -98,6 +94,7 @@ function assignParts(ne: { features: NeFeature[] }, crosswalk: Crosswalk) {
     }
   }
   const clips = Object.entries(crosswalk.regions).filter(([, r]) => r.clip);
+  const splits = Object.entries(crosswalk.regions).filter(([, r]) => r.split);
   const usedClips = new Set<string>();
   const parts: GeoJSON.Feature<GeoJSON.Polygon>[] = [];
   const labels = new Map<string, { x: number; y: number; pop: number }>();
@@ -116,6 +113,24 @@ function assignParts(ne: { features: NeFeature[] }, crosswalk: Crosswalk) {
     }
     const polygons: Position[][][] =
       feature.geometry.type === "Polygon" ? [feature.geometry.coordinates] : feature.geometry.coordinates;
+    for (const [code, region] of splits) {
+      const { from, start, end } = region.split!;
+      if (from !== unit) continue;
+      const ring = polygons[0][0];
+      const indexOf = ([x, y]: Position) => ring.findIndex(([a, b]) => a === x && b === y);
+      const first = indexOf(start);
+      const last = indexOf(end);
+      if (first < 0 || last <= first || polygons.length !== 1 || polygons[0].length !== 1) {
+        throw new Error(`Check the split of Natural Earth unit ${unit} for ${code}`);
+      }
+      parts.push({
+        type: "Feature",
+        properties: { mdd_code: code },
+        geometry: { type: "Polygon", coordinates: [[...ring.slice(first, last + 1), start]] },
+      });
+      polygons[0] = [[...ring.slice(0, first + 1), ...ring.slice(last)]];
+      usedClips.add(code);
+    }
     for (const polygon of polygons) {
       const center = bboxCenter(polygon);
       const clip = clips.find(([, r]) => r.clip!.from === base && inBbox(center, r.clip!.bbox));
@@ -129,7 +144,7 @@ function assignParts(ne: { features: NeFeature[] }, crosswalk: Crosswalk) {
     }
   }
 
-  for (const [code] of clips) {
+  for (const [code] of [...clips, ...splits]) {
     if (!usedClips.has(code)) throw new Error(`Clip for ${code} matched no polygon`);
   }
   return { parts, labels };
@@ -189,16 +204,11 @@ function addAttributesAndMarkers(
 }
 
 function buildNames(crosswalk: Crosswalk): Record<string, string> {
-  const { regionToCode } = readJson<{ regionToCode: Record<string, string> }>(
-    join(DATA_DIR, "country_region_code.json"),
-  );
-  const all = { ...regionToCode, ...REGION_CODE_OVERRIDES };
+  const registry = readJson<CountryRegionCode>(join(DATA_DIR, "country_region_code.json"));
+  const { regionToCode } = normalizeRegionCodes(registry, crosswalk.regions);
   const names: Record<string, string> = {};
-  for (const [name, code] of Object.entries(all)) {
+  for (const [name, code] of Object.entries(regionToCode)) {
     if (crosswalk.regions[code]) names[name] = code;
-  }
-  for (const [code, region] of Object.entries(crosswalk.regions)) {
-    names[region.name] ??= code;
   }
   return Object.fromEntries(Object.entries(names).sort(([a], [b]) => a.localeCompare(b)));
 }
