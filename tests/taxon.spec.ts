@@ -5,9 +5,18 @@ import {
   createAuthorityCitation,
   createStructuredTypeLocality,
   createSynonymName,
+  formatValidityStatus,
   isItalicText,
   shouldSeparateSynonymAuthorityWithColon,
 } from "../src/libs/taxon";
+
+test("validity labels preserve distinct name categories", () => {
+  expect(formatValidityStatus("name_combination")).toBe("name combination");
+  for (const value of ["misspelling", "reranking", "synonym", "species"]) {
+    expect(formatValidityStatus(value)).toBe(value);
+  }
+  expect(formatValidityStatus()).toBe("");
+});
 
 test("cleanTaxonData", () => {
   expect(cleanTaxonData("Mammalia|Rodentia")).toBe("Mammalia · Rodentia");

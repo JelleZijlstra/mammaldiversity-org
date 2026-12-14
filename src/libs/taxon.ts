@@ -21,6 +21,11 @@ function cleanTaxonData(taxonData: string): string {
   return taxonData;
 }
 
+/** Display sheet values as words while preserving the raw validity in the API. */
+export function formatValidityStatus(status = ""): string {
+  return status.replaceAll("_", " ");
+}
+
 // We will return true if text contains italic text.
 // Italic text is defined as text that starts and ends with an underscore "_"
 // and may contain a period and a space after the underscore.
