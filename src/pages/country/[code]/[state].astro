@@ -49,13 +49,13 @@ const taxonData = getTaxonDataByMddIds(speciesIds);
       <Title slot="title">{stateName}, {code}</Title>
       <div slot="description">
         <p>
-          The state's mammalian diversity consists of
+          The state's mammalian diversity consists of{" "}
           {stateData.totalLivingSpecies} living
           {
             stateData.totalExtinctSpecies > 0 && (
-              <>and {stateData.totalExtinctSpecies} extinct</>
+              <>{" "}and {stateData.totalExtinctSpecies} extinct</>
             )
-          } species in {stateData.totalOrder} orders,
+          } species in {stateData.totalOrder} orders,{" "}
           {stateData.totalFamily} families, and {stateData.totalGenus} genera.
         </p>
       </div>

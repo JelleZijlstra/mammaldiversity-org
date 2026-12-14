@@ -53,13 +53,13 @@ const msg =
       <Title slot="title">{countryData.name}</Title>
       <div slot="description">
         <p>
-          The country's mammalian diversity consists of
+          The country's mammalian diversity consists of{" "}
           {countryData.totalLivingSpecies} living
           {
             countryData.totalExtinctSpecies > 0 && (
-              <>and {countryData.totalExtinctSpecies} extinct</>
+              <>{" "}and {countryData.totalExtinctSpecies} extinct</>
             )
-          } species in {countryData.totalOrders} orders,
+          } species in {countryData.totalOrders} orders,{" "}
           {countryData.totalFamilies} families, and {countryData.totalGenera} genera.
         </p>
         <OneLineNotes msg={msg} />
