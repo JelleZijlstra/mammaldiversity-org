@@ -47,7 +47,7 @@ const commonName = taxon?.mainCommonName ? ` (${taxon.mainCommonName})` : "";
 const description =
   `${species}${commonName}, ${authority}. ` +
   `A ${taxon?.extinct ? "recently extinct " : ""}mammal species in the family ${taxon?.family}, order ${taxon?.taxonOrder}. ` +
-  `Taxonomy, synonyms, distribution, and IUCN status from the ASM Mammal Diversity Database.`;
+  `Taxonomy, scientific names, distribution, and IUCN status from the ASM Mammal Diversity Database.`;
 
 const milMetadata = taxon ? getSpeciesMilImages(mddId, taxon.domestic == 1) : [];
 

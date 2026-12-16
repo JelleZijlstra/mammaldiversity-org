@@ -8,7 +8,7 @@
  * Features:
  * - Fetches species data from the database and organizes it by order.
  * - Displays each order as a collapsible section containing its species.
- * - Shows genus, species, authority, family, common name, and synonyms for each taxon.
+ * - Shows genus, species, authority, family, common name, and associated scientific names for each taxon.
  * - Includes a search bar to filter taxa by family, species, or common name.
  * - Provides user guidance and links to the classic MDD table and advanced search.
  *
@@ -184,7 +184,7 @@ if (taxa.length === 0) {
                     </div>
                     {taxon.synonyms.length > 0 && (
                       <>
-                        <p class="text-sm mt-2">Synonyms:</p>
+                        <p class="text-sm mt-2">Scientific names</p>
                         <p class="text-sm italic">
                           {taxon.synonyms.join(" · ")}
                         </p>

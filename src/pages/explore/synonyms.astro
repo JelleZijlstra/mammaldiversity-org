@@ -44,16 +44,16 @@ const theadClasses = cntl`
 ---
 
 <Page
-  title="Synonyms"
-  description="A list of synonyms not linked to a specific accepted taxon in the MDD."
+  title="Unassigned scientific names"
+  description="Scientific names without a link to an accepted MDD species."
 >
   <MainPage>
     <PageHeader>
-      <Title slot="title">Available Synonyms</Title>
+      <Title slot="title">Unassigned scientific names</Title>
       <div slot="description">
         <p>
-          This page lists {synonyms.length} available synonyms not linked to accepted
-          taxa in the Mammal Diversity Database (MDD).
+          These {synonyms.length} scientific name records have no link to an
+          accepted species in the Mammal Diversity Database (MDD).
         </p>
       </div>
     </PageHeader>
@@ -61,9 +61,9 @@ const theadClasses = cntl`
       <thead class={theadClasses}>
         <tr>
           <th class="py-2 px-4 border-b rounded-tl-xl text-center"
-            >Synonym id</th
+            >Name ID</th
           >
-          <th class="py-2 px-4 border-b text-center">Hesperomys id</th>
+          <th class="py-2 px-4 border-b text-center">Hesperomys ID</th>
           <th class="py-2 px-4 border-b text-center">Species</th>
           <th class="py-2 px-4 border-b text-center">Root name</th>
           <th class="py-2 px-4 border-b text-center">Author</th>
