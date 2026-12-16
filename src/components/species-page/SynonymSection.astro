@@ -55,14 +55,14 @@ const captionTextClasses = cntl`
   synonyms.length > 0 && (
 <div class={containerClasses}>
     
-    <h2 class="text-lg md:text-xl font-semibold mx-4" aria-label="Names and synonyms">
-      Names and synonyms
-    </h2>
-    <h3 class={captionTextClasses} aria-label="Present and past (if available) associated names to the species. Click on a name to view its details.">
-      Present and past (if available) associated names to the species. Click on
-    a name to view its details. 
-    </h3>
-    <p class={captionTextClasses} aria-label={`Total: ${synonyms.length} name${synonyms.length !== 1 ? 's' : ''} and synonym${synonyms.length !== 1 ? 's' : ''}.`}>Total: {synonyms.length} name{synonyms.length !== 1 ? "s" : ""} and synonym{synonyms.length !== 1 ? "s" : ""}.</p>
+    <h2 class="text-lg md:text-xl font-semibold mx-4">Scientific names</h2>
+    <p class={captionTextClasses}>
+      Current and historical scientific names associated with this species.
+      Select a name to view its details.
+    </p>
+    <p class={captionTextClasses}>
+      Total: {synonyms.length} scientific {synonyms.length === 1 ? "name" : "names"}
+    </p>
     </div>
     <div class="flex flex-wrap items-center justify-center gap-2 p-2">
     {initialSynonyms.map((s) => (
@@ -97,7 +97,7 @@ const captionTextClasses = cntl`
       <>
         {/* Mobile: prompt users to switch to desktop because large synonyms will cause out-of-memory errors */}
         <p class="md:hidden text-sm text-spectra-700 dark:text-spectra-300 text-center px-4 pt-2 pb-4">
-          {remainingSynonyms.length} more name{remainingSynonyms.length !== 1 ? "s" : ""} and synonym{remainingSynonyms.length !== 1 ? "s" : ""} available —
+          {remainingSynonyms.length} more scientific {remainingSynonyms.length === 1 ? "name" : "names"} available —
           use the desktop version to see them all.
         </p>
 
@@ -106,7 +106,7 @@ const captionTextClasses = cntl`
             directly reducing the DOM node count. */}
         <details class="hidden md:block mt-2">
           <summary class="cursor-pointer select-none text-sm text-spectra-700 dark:text-spectra-300 hover:text-spectra-900 dark:hover:text-spectra-100 transition-colors pt-2 pb-4 px-4">
-            <span class="ml-2">Show {remainingSynonyms.length} more name{remainingSynonyms.length !== 1 ? "s" : ""} and synonym{remainingSynonyms.length !== 1 ? "s" : ""}</span>
+            <span class="ml-2">Show {remainingSynonyms.length} more scientific {remainingSynonyms.length === 1 ? "name" : "names"}</span>
           </summary>
           <div class="flex flex-wrap items-center justify-center gap-2 p-2">
           {remainingSynonyms.map((s) => (

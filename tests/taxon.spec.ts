@@ -18,6 +18,16 @@ test("validity labels preserve distinct name categories", () => {
   expect(formatValidityStatus()).toBe("");
 });
 
+test("a species account counts scientific names, including the accepted name", async ({ page }) => {
+  await page.goto("/taxon/1000003");
+  await expect(page.getByRole("heading", { name: "Scientific names", exact: true })).toBeVisible();
+  const count = await page.locator("button [data-pagefind-weight='5']").count();
+  expect(count).toBeGreaterThan(0);
+  await expect(
+    page.getByText(`Total: ${count} scientific ${count === 1 ? "name" : "names"}`, { exact: true }),
+  ).toBeVisible();
+});
+
 test("cleanTaxonData", () => {
   expect(cleanTaxonData("Mammalia|Rodentia")).toBe("Mammalia · Rodentia");
   expect(cleanTaxonData("Mammalia")).toBe("Mammalia");
