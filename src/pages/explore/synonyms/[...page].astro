@@ -19,6 +19,7 @@ interface Props {
 }
 
 const { page } = Astro.props;
+const isAssigned = (value: string) => value && value !== "incertae_sedis" && value !== "incertae sedis";
 const headings = [
   "Name ID", "Hesperomys ID", "Family", "Genus", "Root name",
   "Author", "Year", "Validity", "Nomenclatural status",
@@ -61,8 +62,8 @@ const pageLink = "rounded px-3 py-2 underline hover:bg-spectra-100 dark:hover:bg
                   </a>
                 ) : "—"}
               </td>
-              <td>{name.family.replaceAll("_", " ")}</td>
-              <td><i>{name.genus.replaceAll("_", " ")}</i></td>
+              <td>{isAssigned(name.family) ? name.family : "—"}</td>
+              <td>{isAssigned(name.genus) ? <i>{name.genus}</i> : "—"}</td>
               <td><i>{name.rootName}</i></td>
               <td>{name.author}</td>
               <td>{name.year}</td>

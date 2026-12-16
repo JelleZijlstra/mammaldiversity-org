@@ -14,10 +14,21 @@ test("unassigned names have linked IDs, adjacent family and genus, and both stat
   const id = await link.innerText();
   expect(id).toMatch(/^[1-9]\d*$/);
   await expect(link).toHaveAttribute("href", `https://hesperomys.com/n/${id}`);
-  await expect(cells.nth(3)).toHaveText(/^(?:\w+|incertae sedis)$/);
+  await expect(cells.nth(3).locator("i")).toHaveText(/\w+/);
   for (const index of [7, 8]) {
     await expect(cells.nth(index)).toHaveText(/\S/);
     await expect(cells.nth(index)).not.toContainText("_");
+  }
+});
+
+test("unassigned family and genus use plain em dashes", async ({ page }) => {
+  await page.goto("/explore/synonyms/10/");
+  const rows = page.locator("tbody tr");
+  for (const column of [3, 4]) {
+    const cells = rows.locator(`td:nth-child(${column})`);
+    await expect(cells.filter({ hasText: /^—$/ }).first()).toBeVisible();
+    await expect(cells.filter({ hasText: /incertae[_ ]sedis/ })).toHaveCount(0);
+    await expect(cells.locator("i").filter({ hasText: "—" })).toHaveCount(0);
   }
 });
 
