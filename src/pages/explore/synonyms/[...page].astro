@@ -1,0 +1,97 @@
+---
+import type { GetStaticPathsOptions, Page as PaginatedPage } from "astro";
+import { getSynonymOnly } from "../../../../db/mdd";
+import type { Synonym } from "../../../../db/mdd_model";
+import Title from "../../../components/Title.astro";
+import MainPage from "../../../layouts/MainPage.astro";
+import Page from "../../../layouts/Page.astro";
+import PageHeader from "../../../layouts/PageHeader.astro";
+import { formatValidityStatus } from "../../../libs/taxon";
+
+export function getStaticPaths({ paginate }: GetStaticPathsOptions) {
+  // Older releases contain empty placeholder records with ID zero.
+  const names = getSynonymOnly().filter((name) => name.synId > 0);
+  return paginate(names, { pageSize: 50 });
+}
+
+interface Props {
+  page: PaginatedPage<Synonym>;
+}
+
+const { page } = Astro.props;
+const headings = [
+  "Name ID", "Hesperomys ID", "Family", "Genus", "Root name",
+  "Author", "Year", "Validity", "Nomenclatural status",
+];
+const pageLink = "rounded px-3 py-2 underline hover:bg-spectra-100 dark:hover:bg-spectra-800";
+---
+
+<Page
+  title={`Unassigned scientific names (page ${page.currentPage} of ${page.lastPage})`}
+  description="Scientific names without a link to an accepted MDD species."
+>
+  <MainPage>
+    <PageHeader>
+      <Title slot="title" bottomPadding={8}>Unassigned scientific names</Title>
+      <p slot="description">
+        These scientific names have no link to an accepted species in the
+        Mammal Diversity Database (MDD).
+      </p>
+    </PageHeader>
+
+    <p class="mb-3 text-sm text-spectra-700 dark:text-spectra-300">
+      Showing {page.start + 1}–{page.end + 1} of {page.total.toLocaleString("en-US")} names
+    </p>
+    <div class="overflow-x-auto rounded-xl border border-spectra-200 dark:border-spectra-800">
+      <table class="w-full text-left text-sm" aria-label="Unassigned scientific names">
+        <thead class="bg-spectra-100 dark:bg-spectra-900">
+          <tr>
+            {headings.map((heading) => <th scope="col">{heading}</th>)}
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-spectra-200 dark:divide-spectra-800">
+          {page.data.map((name) => (
+            <tr class="hover:bg-spectra-50 dark:hover:bg-spectra-900">
+              <td>{name.synId}</td>
+              <td>
+                {name.hespId > 0 ? (
+                  <a class="underline text-spectra-800 dark:text-spectra-200"
+                    href={`https://hesperomys.com/n/${name.hespId}`}>
+                    {name.hespId}
+                  </a>
+                ) : "—"}
+              </td>
+              <td>{name.family.replaceAll("_", " ")}</td>
+              <td><i>{name.genus.replaceAll("_", " ")}</i></td>
+              <td><i>{name.rootName}</i></td>
+              <td>{name.author}</td>
+              <td>{name.year}</td>
+              <td>{formatValidityStatus(name.validity)}</td>
+              <td>{formatValidityStatus(name.nomenclatureStatus)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    {page.lastPage > 1 && (
+      <nav aria-label="Scientific name pages" class="my-6 flex flex-wrap items-center justify-center text-sm">
+        {page.url.prev && <a class={pageLink} href={page.url.prev} rel="prev">« Previous</a>}
+        {Array.from({ length: page.lastPage }, (_, i) => i + 1).map((n) =>
+          n === page.currentPage ? (
+            <span class="rounded bg-spectra-800 px-3 py-2 font-bold text-white" aria-current="page">{n}</span>
+          ) : (
+            <a class={pageLink} href={n === 1 ? "/explore/synonyms/" : `/explore/synonyms/${n}/`}>{n}</a>
+          )
+        )}
+        {page.url.next && <a class={pageLink} href={page.url.next} rel="next">Next »</a>}
+      </nav>
+    )}
+  </MainPage>
+</Page>
+
+<style>
+  th, td {
+    @apply px-3 py-2;
+  }
+</style>
